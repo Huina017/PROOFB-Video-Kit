@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="plots" width="96" height="72" patternUnits="userSpaceOnUse"><path d="M0 0H96V72H0Z" fill="#c6ac7d" stroke="#a38762" stroke-width="4"/><path d="M0 15H96m-96 16H96m-96 16H96" stroke="#b19872" stroke-width="2"/></pattern></defs>
+<rect width="1600" height="850" fill="url(#plots)"/>
+<path d="M-100 734L1660 156" stroke="#82827a" stroke-width="148"/><path d="M-100 734L1660 156" stroke="#507e91" stroke-width="94"/><path d="M-100 734L1660 156" stroke="#95adb2" stroke-width="7"/>
+<path d="M390 -20L640 920M1280 -90L1530 900" stroke="#ece1c9" stroke-width="16"/>
+<g fill="#664b3d"><rect x="188" y="167" width="140" height="80"/><rect x="210" y="267" width="78" height="58"/><rect x="1208" y="637" width="210" height="116"/></g>
+</svg>

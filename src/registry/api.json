@@ -1,0 +1,5543 @@
+[
+  {
+    "displayNumber": 1,
+    "id": "C001",
+    "name": "Vertical Slide Transition",
+    "category": "transition",
+    "description": "수직 슬라이드와 공통 수평 변형",
+    "executionId": "verticalSlide",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "verticalSlide",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "TERRAIN ATLAS"
+      }
+    },
+    "publicExample": {
+      "id": "verticalSlide",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "TERRAIN ATLAS"
+      }
+    },
+    "inputProperties": {
+      "fromText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "toText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      },
+      "fromScene": {
+        "type": "object"
+      },
+      "toScene": {
+        "type": "object"
+      },
+      "fromBackgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "toBackgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "down",
+          "up"
+        ]
+      },
+      "distance": {
+        "type": "number",
+        "min": 0
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "fromText": "",
+      "toText": "",
+      "fromBackgroundColor": "var(--vdk-background)",
+      "toBackgroundColor": "var(--vdk-primary)",
+      "direction": "down",
+      "distance": 100
+    }
+  },
+  {
+    "displayNumber": 2,
+    "id": "C002",
+    "name": "Zoom-Out Overlay Transition",
+    "category": "transition",
+    "description": "기존 장면 중앙 축소와 양쪽 신규 레이어 합류",
+    "executionId": "zoomOverlay",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "zoomOverlay",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "TERRAIN ATLAS"
+      }
+    },
+    "publicExample": {
+      "id": "zoomOverlay",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "TERRAIN ATLAS"
+      }
+    },
+    "inputProperties": {
+      "fromText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "toText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      },
+      "fromScene": {
+        "type": "object"
+      },
+      "toScene": {
+        "type": "object"
+      },
+      "fromBackgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "toBackgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1
+      },
+      "distance": {
+        "type": "number",
+        "min": 0
+      },
+      "origin": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "fromText": "",
+      "toText": "",
+      "fromBackgroundColor": "var(--vdk-background)",
+      "toBackgroundColor": "var(--vdk-primary)",
+      "scale": 0.55,
+      "distance": 100,
+      "origin": "center"
+    }
+  },
+  {
+    "displayNumber": 3,
+    "id": "C003",
+    "name": "Diagonal Wipe Transition",
+    "category": "transition",
+    "description": "각도와 경계 폭을 조절하는 대각 마스크",
+    "executionId": "diagonalWipe",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "diagonalWipe",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "TERRAIN ATLAS"
+      }
+    },
+    "publicExample": {
+      "id": "diagonalWipe",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "TERRAIN ATLAS"
+      }
+    },
+    "inputProperties": {
+      "fromText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "toText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      },
+      "fromScene": {
+        "type": "object"
+      },
+      "toScene": {
+        "type": "object"
+      },
+      "fromBackgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "toBackgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "angleDeg": {
+        "type": "number",
+        "min": -89,
+        "max": 89
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "softness": {
+        "type": "number",
+        "min": 0,
+        "max": 30
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "fromText": "",
+      "toText": "",
+      "fromBackgroundColor": "var(--vdk-background)",
+      "toBackgroundColor": "var(--vdk-primary)",
+      "angleDeg": 28,
+      "direction": "right",
+      "softness": 0
+    }
+  },
+  {
+    "displayNumber": 4,
+    "id": "C004",
+    "name": "Fade Through Color Transition",
+    "category": "transition",
+    "description": "색상 레이어가 최대 불투명도에 도달할 때 장면 교체",
+    "executionId": "fadeThroughColor",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "fadeThroughColor",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "TERRAIN ATLAS"
+      }
+    },
+    "publicExample": {
+      "id": "fadeThroughColor",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "TERRAIN ATLAS"
+      }
+    },
+    "inputProperties": {
+      "fromText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "toText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      },
+      "fromScene": {
+        "type": "object"
+      },
+      "toScene": {
+        "type": "object"
+      },
+      "fromBackgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "toBackgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "maxOpacity": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "switchAt": {
+        "type": "number",
+        "min": 0.01,
+        "max": 0.99
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "fromText": "",
+      "toText": "",
+      "fromBackgroundColor": "var(--vdk-background)",
+      "toBackgroundColor": "var(--vdk-primary)",
+      "color": "var(--vdk-accent)",
+      "maxOpacity": 1,
+      "switchAt": 0.5
+    }
+  },
+  {
+    "displayNumber": 5,
+    "id": "C005",
+    "name": "Animated Bar Chart",
+    "category": "tissue",
+    "description": "0 기준선과 양·음수 막대 성장",
+    "executionId": "barChart",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "barChart",
+      "props": {
+        "data": [
+          {
+            "label": "North",
+            "value": 32
+          },
+          {
+            "label": "East",
+            "value": 57
+          },
+          {
+            "label": "South",
+            "value": 84
+          },
+          {
+            "label": "West",
+            "value": 66
+          }
+        ],
+        "unit": " km",
+        "highlightIndex": 2
+      }
+    },
+    "publicExample": {
+      "id": "barChart",
+      "props": {
+        "data": [
+          {
+            "label": "North",
+            "value": 32
+          },
+          {
+            "label": "East",
+            "value": 57
+          },
+          {
+            "label": "South",
+            "value": 84
+          },
+          {
+            "label": "West",
+            "value": 66
+          }
+        ],
+        "unit": " km",
+        "highlightIndex": 2
+      }
+    },
+    "inputProperties": {
+      "data": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 32
+            },
+            "value": {
+              "type": "number",
+              "required": true
+            },
+            "color": {
+              "type": "string",
+              "required": false
+            }
+          },
+          "required": false,
+          "additionalProperties": true
+        }
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "accent": {
+        "type": "string",
+        "required": false
+      },
+      "unit": {
+        "type": "string",
+        "required": false,
+        "maxLength": 10
+      },
+      "source": {
+        "type": "string",
+        "required": false,
+        "maxLength": 90
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      },
+      "highlightIndex": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      }
+    },
+    "requiredProperties": [
+      "data"
+    ],
+    "defaultValues": {
+      "color": "var(--vdk-primary)",
+      "accent": "var(--vdk-accent)",
+      "unit": "",
+      "source": ""
+    }
+  },
+  {
+    "displayNumber": 6,
+    "id": "C006",
+    "name": "Spotlight Highlight",
+    "category": "animation",
+    "description": "지정 위치 주변을 흐린 경계로 어둡게 처리",
+    "executionId": "spotlight",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "spotlight",
+      "props": {
+        "src": "/assets/terrain-mono.svg",
+        "alt": "Illustrated terrain",
+        "x": 0.38,
+        "y": 0.42
+      }
+    },
+    "publicExample": {
+      "id": "spotlight",
+      "props": {
+        "src": "/assets/terrain-mono.svg",
+        "alt": "Illustrated terrain",
+        "x": 0.38,
+        "y": 0.42
+      }
+    },
+    "inputProperties": {
+      "src": {
+        "type": "string",
+        "required": true
+      },
+      "alt": {
+        "type": "string",
+        "required": false,
+        "maxLength": 120
+      },
+      "x": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "y": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "radius": {
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      "softness": {
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      "opacity": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "src"
+    ],
+    "defaultValues": {
+      "alt": "",
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 19,
+      "softness": 12,
+      "opacity": 0.85,
+      "color": "var(--vdk-background)"
+    }
+  },
+  {
+    "displayNumber": 7,
+    "id": "C007",
+    "name": "Sequential Text Reveal",
+    "category": "animation",
+    "description": "문자·단어·줄 단위 순차 노출",
+    "executionId": "textReveal",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "textReveal",
+      "props": {
+        "text": "Terrain changes over time."
+      }
+    },
+    "publicExample": {
+      "id": "textReveal",
+      "props": {
+        "text": "Terrain changes over time."
+      }
+    },
+    "inputProperties": {
+      "text": {
+        "type": "string",
+        "required": true,
+        "maxLength": 180
+      },
+      "granularity": {
+        "type": "string",
+        "enum": [
+          "grapheme",
+          "word",
+          "line"
+        ]
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "stagger": {
+        "type": "number",
+        "min": 0,
+        "max": 0.99
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "text"
+    ],
+    "defaultValues": {
+      "granularity": "word",
+      "direction": "right",
+      "stagger": 0.55
+    }
+  },
+  {
+    "displayNumber": 8,
+    "id": "C008",
+    "name": "Animated Underline",
+    "category": "cell",
+    "description": "텍스트 너비에 맞춰 직선 밑줄이 한쪽 끝에서 다른 쪽 끝까지 그려집니다.",
+    "executionId": "underline",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "underline",
+      "props": {
+        "text": "Along the ridge"
+      }
+    },
+    "publicExample": {
+      "id": "underline",
+      "props": {
+        "text": "Along the ridge"
+      }
+    },
+    "inputProperties": {
+      "text": {
+        "type": "string",
+        "required": true,
+        "maxLength": 64
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "text"
+    ],
+    "defaultValues": {
+      "color": "var(--vdk-accent)",
+      "direction": "right"
+    }
+  },
+  {
+    "displayNumber": 9,
+    "id": "C010",
+    "name": "Animated Comparison Card Layout",
+    "category": "tissue",
+    "description": "이미지와 비교 카드의 이동 및 페이드",
+    "executionId": "comparisonCard",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "comparisonCard",
+      "props": {
+        "items": [
+          {
+            "src": "/assets/terrain-mono.svg",
+            "alt": ""
+          },
+          {
+            "src": "/assets/terrain-mono.svg",
+            "alt": ""
+          }
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "comparisonCard",
+      "props": {
+        "items": [
+          {
+            "src": "/assets/terrain-mono.svg",
+            "alt": ""
+          },
+          {
+            "src": "/assets/terrain-mono.svg",
+            "alt": ""
+          }
+        ]
+      }
+    },
+    "inputProperties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string",
+              "required": true,
+              "minLength": 1
+            },
+            "alt": {
+              "type": "string",
+              "required": false,
+              "maxLength": 120
+            }
+          },
+          "required": false,
+          "additionalProperties": true
+        },
+        "required": true
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "items"
+    ],
+    "defaultValues": {}
+  },
+  {
+    "displayNumber": 10,
+    "id": "C011",
+    "name": "Animated Map Marker Reveal",
+    "category": "tissue",
+    "description": "지도 위 좌표에서 점, 선, 라벨과 선택 아이콘 등장",
+    "executionId": "mapMarker",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "mapMarker",
+      "props": {
+        "src": "/assets/terrain-mono.svg",
+        "alt": "Illustrated terrain",
+        "point": [
+          0.4,
+          0.42
+        ],
+        "text": "Ridge station",
+        "icon": "◆"
+      }
+    },
+    "publicExample": {
+      "id": "mapMarker",
+      "props": {
+        "src": "/assets/terrain-mono.svg",
+        "alt": "Illustrated terrain",
+        "point": [
+          0.4,
+          0.42
+        ],
+        "text": "Ridge station",
+        "icon": "◆"
+      }
+    },
+    "inputProperties": {
+      "src": {
+        "type": "string",
+        "required": true
+      },
+      "alt": {
+        "type": "string",
+        "required": false,
+        "maxLength": 120
+      },
+      "point": {
+        "type": "array"
+      },
+      "text": {
+        "type": "string",
+        "required": true,
+        "maxLength": 40
+      },
+      "icon": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "src",
+      "text"
+    ],
+    "defaultValues": {
+      "point": [
+        0.4,
+        0.63
+      ],
+      "alt": "",
+      "icon": ""
+    }
+  },
+  {
+    "displayNumber": 11,
+    "id": "C012",
+    "name": "Animated Arrow",
+    "category": "cell",
+    "description": "기본값은 왼쪽에서 오른쪽으로 그려지는 단방향 화살표입니다. 직선·곡선·꺾은선을 선택하고 화살촉을 끝에만 표시하거나 양쪽에 표시하거나 숨길 수 있습니다.",
+    "executionId": "arrow",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "arrow",
+      "props": {
+        "from": [
+          0.15,
+          0.5
+        ],
+        "to": [
+          0.85,
+          0.5
+        ],
+        "heads": "end",
+        "orientation": "horizontal"
+      }
+    },
+    "publicExample": {
+      "id": "arrow",
+      "props": {
+        "from": [
+          0.15,
+          0.5
+        ],
+        "to": [
+          0.85,
+          0.5
+        ],
+        "heads": "end",
+        "orientation": "horizontal"
+      }
+    },
+    "inputProperties": {
+      "from": {
+        "type": "array"
+      },
+      "to": {
+        "type": "array"
+      },
+      "waypoints": {
+        "type": "array",
+        "items": {
+          "type": "array"
+        }
+      },
+      "orientation": {
+        "type": "string",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "weight": {
+        "type": "number",
+        "min": 0
+      },
+      "route": {
+        "type": "string",
+        "enum": [
+          "straight",
+          "curve",
+          "elbow"
+        ]
+      },
+      "heads": {
+        "type": "string",
+        "enum": [
+          "both",
+          "end",
+          "none"
+        ]
+      },
+      "drawMode": {
+        "type": "string",
+        "enum": [
+          "center",
+          "forward",
+          "reverse"
+        ]
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "waypoints": [],
+      "orientation": "horizontal",
+      "color": "var(--vdk-primary)",
+      "weight": 4,
+      "route": "straight",
+      "heads": "end",
+      "drawMode": "forward"
+    }
+  },
+  {
+    "displayNumber": 12,
+    "id": "C013",
+    "name": "Number Counter Animation",
+    "category": "cell",
+    "description": "정밀도 및 접두·접미사를 적용한 숫자 보간",
+    "executionId": "number",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "number",
+      "props": {
+        "from": 24,
+        "to": 96,
+        "suffix": " km"
+      }
+    },
+    "publicExample": {
+      "id": "number",
+      "props": {
+        "from": 24,
+        "to": 96,
+        "suffix": " km"
+      }
+    },
+    "inputProperties": {
+      "from": {
+        "type": "number"
+      },
+      "to": {
+        "type": "number",
+        "required": true
+      },
+      "precision": {
+        "type": "number",
+        "min": 0,
+        "max": 10,
+        "integer": true
+      },
+      "prefix": {
+        "type": "string",
+        "required": false,
+        "maxLength": 10
+      },
+      "suffix": {
+        "type": "string",
+        "required": false,
+        "maxLength": 10
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "to"
+    ],
+    "defaultValues": {
+      "from": 0,
+      "precision": 0,
+      "prefix": "",
+      "suffix": ""
+    }
+  },
+  {
+    "displayNumber": 13,
+    "id": "C014",
+    "name": "Animated Line Chart",
+    "category": "tissue",
+    "description": "기준선과 데이터 경로, 마커 및 수치",
+    "executionId": "lineChart",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "lineChart",
+      "props": {
+        "data": [
+          {
+            "label": "North",
+            "value": 32
+          },
+          {
+            "label": "East",
+            "value": 57
+          },
+          {
+            "label": "South",
+            "value": 84
+          },
+          {
+            "label": "West",
+            "value": 66
+          }
+        ],
+        "unit": " m"
+      }
+    },
+    "publicExample": {
+      "id": "lineChart",
+      "props": {
+        "data": [
+          {
+            "label": "North",
+            "value": 32
+          },
+          {
+            "label": "East",
+            "value": 57
+          },
+          {
+            "label": "South",
+            "value": 84
+          },
+          {
+            "label": "West",
+            "value": 66
+          }
+        ],
+        "unit": " m"
+      }
+    },
+    "inputProperties": {
+      "data": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 32
+            },
+            "value": {
+              "type": "number",
+              "required": true
+            },
+            "color": {
+              "type": "string",
+              "required": false
+            }
+          },
+          "required": false,
+          "additionalProperties": true
+        }
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "accent": {
+        "type": "string",
+        "required": false
+      },
+      "unit": {
+        "type": "string",
+        "required": false,
+        "maxLength": 10
+      },
+      "source": {
+        "type": "string",
+        "required": false,
+        "maxLength": 90
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      },
+      "strokeWidth": {
+        "type": "number",
+        "min": 0,
+        "max": 20
+      }
+    },
+    "requiredProperties": [
+      "data"
+    ],
+    "defaultValues": {
+      "color": "var(--vdk-primary)",
+      "accent": "var(--vdk-accent)",
+      "unit": "",
+      "source": "",
+      "strokeWidth": 4
+    }
+  },
+  {
+    "displayNumber": 14,
+    "id": "C015",
+    "name": "Animated Donut Chart",
+    "category": "tissue",
+    "description": "강조할 항목을 선택하면 도넛 차트의 해당 구간과 중앙의 백분율이 함께 움직입니다. 항목별로 색상을 지정할 수 있습니다.",
+    "executionId": "donutChart",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "donutChart",
+      "props": {
+        "data": [
+          {
+            "label": "Covered",
+            "value": 72
+          },
+          {
+            "label": "Remaining",
+            "value": 28
+          }
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "donutChart",
+      "props": {
+        "data": [
+          {
+            "label": "Covered",
+            "value": 72
+          },
+          {
+            "label": "Remaining",
+            "value": 28
+          }
+        ]
+      }
+    },
+    "inputProperties": {
+      "data": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 32
+            },
+            "value": {
+              "type": "number",
+              "required": true
+            },
+            "color": {
+              "type": "string",
+              "required": false
+            }
+          },
+          "required": false,
+          "additionalProperties": true
+        }
+      },
+      "highlightIndex": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "track": {
+        "type": "string",
+        "required": false
+      },
+      "startAngleDeg": {
+        "type": "number"
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "data"
+    ],
+    "defaultValues": {
+      "highlightIndex": 0,
+      "color": "var(--vdk-primary)",
+      "track": "var(--vdk-secondary)",
+      "startAngleDeg": -90,
+      "direction": "right"
+    }
+  },
+  {
+    "displayNumber": 15,
+    "id": "C016",
+    "name": "Animated Pictogram Chart",
+    "category": "tissue",
+    "description": "아이콘 그리드와 지정 수량 강조",
+    "executionId": "pictogramChart",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "pictogramChart",
+      "props": {
+        "total": 24,
+        "highlighted": 15
+      }
+    },
+    "publicExample": {
+      "id": "pictogramChart",
+      "props": {
+        "total": 24,
+        "highlighted": 15
+      }
+    },
+    "inputProperties": {
+      "total": {
+        "type": "number",
+        "min": 0,
+        "max": 400,
+        "integer": true,
+        "required": true
+      },
+      "highlighted": {
+        "type": "number",
+        "min": 0,
+        "max": 400,
+        "integer": true,
+        "required": true
+      },
+      "columns": {
+        "type": "number",
+        "min": 1,
+        "max": 30,
+        "integer": true
+      },
+      "icon": {
+        "type": "string",
+        "required": false
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "total",
+      "highlighted"
+    ],
+    "defaultValues": {
+      "columns": 8,
+      "icon": "◆",
+      "color": "var(--vdk-primary)"
+    }
+  },
+  {
+    "displayNumber": 16,
+    "id": "C017",
+    "name": "Animated Timeline",
+    "category": "tissue",
+    "description": "기준선과 사건 순차 등장",
+    "executionId": "timeline",
+    "previewDurationMs": 1600,
+    "example": {
+      "id": "timeline",
+      "props": {
+        "items": [
+          {
+            "title": "2024 / Survey",
+            "text": "Record the terrain"
+          },
+          {
+            "title": "2026 / Compare",
+            "text": "Identify the changes"
+          }
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "timeline",
+      "props": {
+        "items": [
+          {
+            "title": "2024 / Survey",
+            "text": "Record the terrain"
+          },
+          {
+            "title": "2026 / Compare",
+            "text": "Identify the changes"
+          }
+        ]
+      }
+    },
+    "inputProperties": {
+      "items": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "required": true,
+              "maxLength": 56
+            },
+            "text": {
+              "type": "string",
+              "required": true,
+              "maxLength": 160
+            },
+            "src": {
+              "type": "string",
+              "required": false
+            }
+          },
+          "required": false,
+          "additionalProperties": true
+        }
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "startLabel": {
+        "type": "string",
+        "required": false
+      },
+      "endLabel": {
+        "type": "string",
+        "required": false
+      },
+      "railWidth": {
+        "type": "number",
+        "min": 1,
+        "max": 12
+      },
+      "dotSize": {
+        "type": "number",
+        "min": 4,
+        "max": 30
+      },
+      "connectorWidth": {
+        "type": "number",
+        "min": 1,
+        "max": 12
+      },
+      "eventGap": {
+        "type": "number",
+        "min": 4,
+        "max": 56
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "items"
+    ],
+    "defaultValues": {
+      "direction": "vertical",
+      "startLabel": "START",
+      "endLabel": "END",
+      "railWidth": 2,
+      "dotSize": 10,
+      "connectorWidth": 2,
+      "eventGap": 16
+    }
+  },
+  {
+    "displayNumber": 17,
+    "id": "C019",
+    "name": "Animated Callout Label",
+    "category": "tissue",
+    "description": "C012 연결선 재사용과 끝점 라벨",
+    "executionId": "callout",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "callout",
+      "props": {
+        "text": "Sample location"
+      }
+    },
+    "publicExample": {
+      "id": "callout",
+      "props": {
+        "text": "Sample location"
+      }
+    },
+    "inputProperties": {
+      "from": {
+        "type": "array"
+      },
+      "to": {
+        "type": "array"
+      },
+      "text": {
+        "type": "string",
+        "required": true,
+        "maxLength": 48
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "route": {
+        "type": "string",
+        "enum": [
+          "straight",
+          "curve",
+          "elbow"
+        ]
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "text"
+    ],
+    "defaultValues": {
+      "from": [
+        0.24,
+        0.68
+      ],
+      "to": [
+        0.65,
+        0.28
+      ],
+      "color": "var(--vdk-primary)",
+      "route": "elbow"
+    }
+  },
+  {
+    "displayNumber": 18,
+    "id": "C020",
+    "name": "Magnifier Zoom Effect",
+    "category": "tissue",
+    "description": "선택한 지점을 원형 또는 사각형 렌즈로 확대합니다. 연결선을 켜면 해당 지점에서 선이 뻗어나가고, 렌즈가 선 끝을 따라 이동하며 점차 커집니다.",
+    "executionId": "magnifier",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "magnifier",
+      "props": {
+        "src": "/assets/terrain-mono.svg"
+      }
+    },
+    "publicExample": {
+      "id": "magnifier",
+      "props": {
+        "src": "/assets/terrain-mono.svg"
+      }
+    },
+    "inputProperties": {
+      "src": {
+        "type": "string",
+        "required": true
+      },
+      "point": {
+        "type": "array"
+      },
+      "position": {
+        "type": "array"
+      },
+      "scale": {
+        "type": "number",
+        "min": 1,
+        "max": 12
+      },
+      "shape": {
+        "type": "string",
+        "enum": [
+          "circle",
+          "square"
+        ]
+      },
+      "size": {
+        "type": "number",
+        "min": 10,
+        "max": 60
+      },
+      "connectorColor": {
+        "type": "string",
+        "required": false
+      },
+      "connectorWidth": {
+        "type": "number",
+        "min": 1,
+        "max": 20
+      },
+      "connector": {
+        "type": "boolean"
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "src"
+    ],
+    "defaultValues": {
+      "point": [
+        0.4,
+        0.42
+      ],
+      "position": [
+        0.7,
+        0.64
+      ],
+      "scale": 2.8,
+      "shape": "circle",
+      "size": 36,
+      "connector": true,
+      "connectorColor": "var(--vdk-primary)",
+      "connectorWidth": 5
+    }
+  },
+  {
+    "displayNumber": 19,
+    "id": "C021",
+    "name": "Speech Bubble",
+    "category": "cell",
+    "description": "선택적 텍스트와 조절 가능한 꼬리가 있는 독립형 말풍선.",
+    "executionId": "C021",
+    "previewDurationMs": 600,
+    "example": {
+      "id": "C021",
+      "props": {
+        "text": "잠깐, 이 부분을 봐 주세요."
+      }
+    },
+    "publicExample": {
+      "id": "C021",
+      "props": {
+        "text": "잠깐, 이 부분을 봐 주세요."
+      }
+    },
+    "inputProperties": {
+      "variant": {
+        "type": "string",
+        "enum": [
+          "basic",
+          "rounded",
+          "messenger",
+          "thought",
+          "shout",
+          "handDrawn"
+        ]
+      },
+      "text": {
+        "type": "string",
+        "required": false,
+        "maxLength": 120
+      },
+      "fillColor": {
+        "type": "string",
+        "required": false
+      },
+      "fillOpacity": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "showBorder": {
+        "type": "boolean"
+      },
+      "borderColor": {
+        "type": "string",
+        "required": false
+      },
+      "borderWidth": {
+        "type": "number",
+        "min": 0,
+        "max": 16
+      },
+      "borderOpacity": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "borderRadius": {
+        "type": "number",
+        "min": 0,
+        "max": 32
+      },
+      "showShadow": {
+        "type": "boolean"
+      },
+      "shadowColor": {
+        "type": "string",
+        "required": false
+      },
+      "shadowStrength": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "width": {
+        "type": "number",
+        "min": 0.05,
+        "max": 1
+      },
+      "height": {
+        "type": "number",
+        "min": 0.03,
+        "max": 1
+      },
+      "x": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "y": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "rotation": {
+        "type": "number",
+        "min": -180,
+        "max": 180
+      },
+      "anchor": {
+        "type": "string",
+        "enum": [
+          "center",
+          "left",
+          "right",
+          "top",
+          "bottom"
+        ]
+      },
+      "paddingX": {
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      "paddingY": {
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      "autoSize": {
+        "type": "boolean"
+      },
+      "minWidth": {
+        "type": "number",
+        "min": 0.05,
+        "max": 1
+      },
+      "maxWidth": {
+        "type": "number",
+        "min": 0.05,
+        "max": 1
+      },
+      "tailDirection": {
+        "type": "string",
+        "enum": [
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "none"
+        ]
+      },
+      "tailPosition": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "tailWidth": {
+        "type": "number",
+        "min": 2,
+        "max": 48
+      },
+      "tailLength": {
+        "type": "number",
+        "min": 1,
+        "max": 50
+      },
+      "tailSkew": {
+        "type": "number",
+        "min": -1,
+        "max": 1
+      },
+      "tailAngle": {
+        "type": "number",
+        "min": -65,
+        "max": 65
+      },
+      "tailCurvature": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "cloudBulge": {
+        "type": "number",
+        "min": 2,
+        "max": 20
+      },
+      "thoughtDots": {
+        "type": "number",
+        "min": 1,
+        "max": 5,
+        "integer": true
+      },
+      "spikeCount": {
+        "type": "number",
+        "min": 8,
+        "max": 40,
+        "integer": true
+      },
+      "spikeStrength": {
+        "type": "number",
+        "min": 3,
+        "max": 24
+      },
+      "roughness": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "lineTexture": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "fontFamily": {
+        "type": "string",
+        "required": false
+      },
+      "fontSize": {
+        "type": "number",
+        "min": 8,
+        "max": 160
+      },
+      "fontWeight": {
+        "type": "number",
+        "min": 100,
+        "max": 900,
+        "integer": true
+      },
+      "textColor": {
+        "type": "string",
+        "required": false
+      },
+      "textOpacity": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "letterSpacing": {
+        "type": "number",
+        "min": -8,
+        "max": 20
+      },
+      "lineHeight": {
+        "type": "number",
+        "min": 0.8,
+        "max": 3
+      },
+      "textAlign": {
+        "type": "string",
+        "enum": [
+          "left",
+          "center",
+          "right"
+        ]
+      },
+      "verticalAlign": {
+        "type": "string",
+        "enum": [
+          "top",
+          "center",
+          "bottom"
+        ]
+      },
+      "wrap": {
+        "type": "boolean"
+      },
+      "animation": {
+        "type": "string",
+        "enum": [
+          "pop",
+          "fade",
+          "typing",
+          "bounce",
+          "tailExpand",
+          "none"
+        ]
+      },
+      "typingSpeed": {
+        "type": "number",
+        "min": 1,
+        "max": 120
+      },
+      "exit": {
+        "type": "boolean"
+      },
+      "exitDurationMs": {
+        "type": "number",
+        "min": 0,
+        "max": 10000
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "variant": "rounded",
+      "text": "",
+      "fillColor": "var(--vdk-primary)",
+      "fillOpacity": 1,
+      "showBorder": true,
+      "borderColor": "var(--vdk-text)",
+      "borderWidth": 2,
+      "borderOpacity": 1,
+      "borderRadius": 14,
+      "showShadow": false,
+      "shadowColor": "#000000",
+      "shadowStrength": 0.28,
+      "width": 0.48,
+      "height": 0.27,
+      "x": 0.5,
+      "y": 0.5,
+      "rotation": 0,
+      "anchor": "center",
+      "paddingX": 20,
+      "paddingY": 14,
+      "autoSize": false,
+      "minWidth": 0.25,
+      "maxWidth": 0.78,
+      "tailDirection": "bottom",
+      "tailPosition": 0.25,
+      "tailWidth": 18,
+      "tailLength": 22,
+      "tailSkew": -0.25,
+      "tailAngle": 0,
+      "tailCurvature": 0.78,
+      "cloudBulge": 10,
+      "thoughtDots": 3,
+      "spikeCount": 24,
+      "spikeStrength": 12,
+      "roughness": 0.65,
+      "lineTexture": 0.25,
+      "fontFamily": "var(--vdk-font-family)",
+      "fontSize": 32,
+      "fontWeight": 600,
+      "textColor": "var(--vdk-background)",
+      "textOpacity": 1,
+      "letterSpacing": 0,
+      "lineHeight": 1.3,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "wrap": true,
+      "animation": "pop",
+      "typingSpeed": 24,
+      "exit": false,
+      "exitDurationMs": 240,
+      "durationMs": 600,
+      "delayMs": 0,
+      "holdDurationMs": 0,
+      "repeat": 0,
+      "easing": "easeOut"
+    }
+  },
+  {
+    "displayNumber": 20,
+    "id": "C022",
+    "name": "Circular Iris Transition",
+    "category": "transition",
+    "description": "지정한 지점에서 원형 마스크가 펼쳐지며 다음 장면을 드러냅니다.",
+    "executionId": "C022",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C022",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "NEW DISCOVERY",
+        "center": [
+          0.42,
+          0.48
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "C022",
+      "props": {
+        "fromText": "FIELD NOTES",
+        "toText": "NEW DISCOVERY",
+        "center": [
+          0.42,
+          0.48
+        ]
+      }
+    },
+    "inputProperties": {
+      "fromText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "toText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "fromImage": {
+        "type": "string",
+        "required": false
+      },
+      "toImage": {
+        "type": "string",
+        "required": false
+      },
+      "center": {
+        "type": "array"
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "expand",
+          "contract"
+        ]
+      },
+      "startRadius": {
+        "type": "number",
+        "min": 0,
+        "max": 160
+      },
+      "endRadius": {
+        "type": "number",
+        "min": 0,
+        "max": 160
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "fromText": "CHAPTER 01",
+      "toText": "CHAPTER 02",
+      "fromImage": "",
+      "toImage": "",
+      "center": [
+        0.5,
+        0.5
+      ],
+      "direction": "expand",
+      "startRadius": 0,
+      "endRadius": 150
+    }
+  },
+  {
+    "displayNumber": 21,
+    "id": "C023",
+    "name": "Animated Particle Dissolution",
+    "category": "animation",
+    "description": "텍스트나 이미지의 픽셀이 입자로 흩어집니다. 입자가 모여 원본을 만들거나 분해 후 다시 조립하는 방식도 선택할 수 있습니다.",
+    "executionId": "C023",
+    "previewDurationMs": 1150,
+    "example": {
+      "id": "C023",
+      "props": {
+        "text": "DISSOLVE",
+        "particleCount": 640,
+        "seed": "fixture-particles"
+      }
+    },
+    "publicExample": {
+      "id": "C023",
+      "props": {
+        "text": "DISSOLVE",
+        "particleCount": 640,
+        "seed": "fixture-particles"
+      }
+    },
+    "inputProperties": {
+      "sourceType": {
+        "type": "string",
+        "enum": [
+          "text",
+          "image"
+        ]
+      },
+      "text": {
+        "type": "string",
+        "required": false,
+        "maxLength": 100
+      },
+      "image": {
+        "type": "string",
+        "required": false
+      },
+      "fontFamily": {
+        "type": "string",
+        "required": false
+      },
+      "fontSize": {
+        "type": "number",
+        "min": 10,
+        "max": 180
+      },
+      "fontWeight": {
+        "type": "number",
+        "min": 100,
+        "max": 900,
+        "integer": true
+      },
+      "textColor": {
+        "type": "string",
+        "required": false
+      },
+      "letterSpacing": {
+        "type": "number",
+        "min": -6,
+        "max": 24
+      },
+      "lineHeight": {
+        "type": "number",
+        "min": 0.8,
+        "max": 3
+      },
+      "x": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "y": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "width": {
+        "type": "number",
+        "min": 0.1,
+        "max": 1
+      },
+      "height": {
+        "type": "number",
+        "min": 0.1,
+        "max": 1
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "dissolve",
+          "assemble",
+          "dissolveAssemble"
+        ]
+      },
+      "particleStyle": {
+        "type": "string",
+        "enum": [
+          "dust",
+          "circle",
+          "square",
+          "sparkle",
+          "fragment",
+          "ash"
+        ]
+      },
+      "particleCount": {
+        "type": "number",
+        "min": 4,
+        "max": 1200,
+        "integer": true
+      },
+      "size": {
+        "type": "number",
+        "min": 1,
+        "max": 24
+      },
+      "minParticleSize": {
+        "type": "number",
+        "min": 0.5,
+        "max": 24
+      },
+      "maxParticleSize": {
+        "type": "number",
+        "min": 0.5,
+        "max": 36
+      },
+      "spread": {
+        "type": "number",
+        "min": 0,
+        "max": 480
+      },
+      "particleSpeed": {
+        "type": "number",
+        "min": 0.1,
+        "max": 3
+      },
+      "opacity": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "rotate": {
+        "type": "boolean"
+      },
+      "rotationSpeed": {
+        "type": "number",
+        "min": -720,
+        "max": 720
+      },
+      "scatter": {
+        "type": "number",
+        "min": 0,
+        "max": 2
+      },
+      "gravity": {
+        "type": "number",
+        "min": -300,
+        "max": 300
+      },
+      "wind": {
+        "type": "number",
+        "min": -300,
+        "max": 300
+      },
+      "seed": {
+        "type": "string",
+        "required": false
+      },
+      "dissolveDirection": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right",
+          "up",
+          "down",
+          "outward",
+          "inward",
+          "random",
+          "simultaneous"
+        ]
+      },
+      "movementDirection": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right",
+          "up",
+          "down",
+          "outward",
+          "inward",
+          "random",
+          "custom"
+        ]
+      },
+      "movementAngle": {
+        "type": "number",
+        "min": -180,
+        "max": 180
+      },
+      "colorMode": {
+        "type": "string",
+        "enum": [
+          "original",
+          "single",
+          "palette",
+          "theme"
+        ]
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "palette": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "required": false
+        },
+        "required": false,
+        "maxLength": 12
+      },
+      "initialHoldMs": {
+        "type": "number",
+        "min": 0,
+        "max": 12000
+      },
+      "dissolveDurationMs": {
+        "type": "number",
+        "min": 0,
+        "max": 12000
+      },
+      "particleLifetimeMs": {
+        "type": "number",
+        "min": 16,
+        "max": 12000
+      },
+      "scatterHoldMs": {
+        "type": "number",
+        "min": 0,
+        "max": 12000
+      },
+      "assembleDurationMs": {
+        "type": "number",
+        "min": 0,
+        "max": 12000
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "sourceType": "text",
+      "text": "DISSOLVE",
+      "image": "",
+      "fontFamily": "var(--vdk-font-family)",
+      "fontSize": 112,
+      "fontWeight": 800,
+      "textColor": "var(--vdk-text)",
+      "letterSpacing": 1,
+      "lineHeight": 1.2,
+      "x": 0.5,
+      "y": 0.5,
+      "width": 0.76,
+      "height": 0.56,
+      "mode": "dissolve",
+      "particleStyle": "dust",
+      "particleCount": 640,
+      "minParticleSize": 1,
+      "maxParticleSize": 5,
+      "spread": 108,
+      "particleSpeed": 1,
+      "opacity": 1,
+      "rotate": true,
+      "rotationSpeed": 95,
+      "scatter": 0.5,
+      "gravity": 28,
+      "wind": 12,
+      "seed": "dissolve",
+      "dissolveDirection": "right",
+      "movementDirection": "custom",
+      "movementAngle": -30,
+      "colorMode": "original",
+      "color": "#F2D57C",
+      "palette": [
+        "#F2D57C",
+        "#F6A974",
+        "#F9F3DE"
+      ],
+      "initialHoldMs": 650,
+      "particleLifetimeMs": 780,
+      "scatterHoldMs": 220,
+      "assembleDurationMs": 1100,
+      "durationMs": 1150,
+      "delayMs": 0,
+      "holdDurationMs": 500,
+      "repeat": 0,
+      "easing": "easeOut"
+    }
+  },
+  {
+    "displayNumber": 22,
+    "id": "C025",
+    "name": "Animated Character Expression V2",
+    "category": "tissue",
+    "description": "표정과 움직임을 조합해 캐릭터의 감정을 표현합니다. 감정의 종류와 강도도 조절할 수 있습니다.",
+    "executionId": "C025",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C025",
+      "props": {
+        "name": "Mina",
+        "emotion": "happy",
+        "intensity": 88,
+        "bodyMotion": "bounce"
+      }
+    },
+    "publicExample": {
+      "id": "C025",
+      "props": {
+        "name": "Mina",
+        "emotion": "happy",
+        "intensity": 88,
+        "bodyMotion": "bounce"
+      }
+    },
+    "inputProperties": {
+      "name": {
+        "type": "string",
+        "required": false,
+        "maxLength": 32
+      },
+      "emotion": {
+        "type": "string",
+        "enum": [
+          "neutral",
+          "happy",
+          "sad",
+          "angry",
+          "surprised",
+          "embarrassed",
+          "tired",
+          "shy"
+        ]
+      },
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      "bodyMotion": {
+        "type": "string",
+        "enum": [
+          "none",
+          "bounce",
+          "shake",
+          "sway"
+        ]
+      },
+      "skinColor": {
+        "type": "string",
+        "required": false
+      },
+      "hairColor": {
+        "type": "string",
+        "required": false
+      },
+      "shirtColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "name": "Mina",
+      "emotion": "happy",
+      "intensity": 82,
+      "bodyMotion": "bounce",
+      "skinColor": "#D4D4D4",
+      "hairColor": "#262626",
+      "shirtColor": "var(--vdk-secondary)"
+    }
+  },
+  {
+    "displayNumber": 23,
+    "id": "C026",
+    "name": "Animated Thermometer",
+    "category": "tissue",
+    "description": "온도계의 액체가 목표 온도까지 차오릅니다. 눈금 옆에 단위가 표시되고 온도계 아래에 현재 값이 나타납니다.",
+    "executionId": "C026",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C026",
+      "props": {
+        "min": -10,
+        "max": 60,
+        "value": 42,
+        "unit": "°C"
+      }
+    },
+    "publicExample": {
+      "id": "C026",
+      "props": {
+        "min": -10,
+        "max": 60,
+        "value": 42,
+        "unit": "°C"
+      }
+    },
+    "inputProperties": {
+      "min": {
+        "type": "number"
+      },
+      "max": {
+        "type": "number"
+      },
+      "value": {
+        "type": "number"
+      },
+      "unit": {
+        "type": "string",
+        "required": false,
+        "maxLength": 10
+      },
+      "ticks": {
+        "type": "number",
+        "min": 2,
+        "max": 20,
+        "integer": true
+      },
+      "fillColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "min": -20,
+      "max": 50,
+      "value": 34,
+      "unit": "°C",
+      "ticks": 8,
+      "fillColor": "var(--vdk-primary)"
+    }
+  },
+  {
+    "displayNumber": 24,
+    "id": "C029",
+    "name": "Animated Choice Reveal",
+    "category": "tissue",
+    "description": "선택지를 먼저 보여 주고, 지정한 시간이 지나면 정답을 강조합니다.",
+    "executionId": "C029",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C029",
+      "props": {
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "content": "Noise"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "content": "Signal"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "content": "Echo"
+          }
+        ],
+        "answer": "b",
+        "waitSeconds": 1.5
+      }
+    },
+    "publicExample": {
+      "id": "C029",
+      "props": {
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "content": "Noise"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "content": "Signal"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "content": "Echo"
+          }
+        ],
+        "answer": "b",
+        "waitSeconds": 1.5
+      }
+    },
+    "inputProperties": {
+      "options": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "required": true
+            },
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 32
+            },
+            "content": {
+              "type": "string",
+              "required": true,
+              "maxLength": 300
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 2,
+        "maxLength": 12
+      },
+      "answer": {
+        "type": "string",
+        "required": false
+      },
+      "waitSeconds": {
+        "type": "number",
+        "min": 0,
+        "max": 30
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down",
+          "left",
+          "right"
+        ]
+      },
+      "coverColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "options"
+    ],
+    "defaultValues": {
+      "options": [
+        {
+          "id": "a",
+          "label": "A",
+          "content": "Observe"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "content": "Compare"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "content": "Decide"
+        }
+      ],
+      "answer": "b",
+      "waitSeconds": 3,
+      "direction": "up",
+      "coverColor": "var(--vdk-secondary)"
+    }
+  },
+  {
+    "displayNumber": 25,
+    "id": "C030",
+    "name": "Animated Data Table Reveal",
+    "category": "tissue",
+    "description": "표의 데이터를 행·열·셀 단위로 순차 공개하고 원하는 셀을 강조합니다.",
+    "executionId": "C030",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C030",
+      "props": {
+        "headers": [
+          "LEVEL",
+          "ACCESS",
+          "STATUS"
+        ],
+        "rows": [
+          [
+            "01",
+            "Basic",
+            "Open"
+          ],
+          [
+            "02",
+            "Plus",
+            "Review"
+          ],
+          [
+            "03",
+            "Pro",
+            "Ready"
+          ]
+        ],
+        "highlightCells": [
+          "2:2"
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "C030",
+      "props": {
+        "headers": [
+          "LEVEL",
+          "ACCESS",
+          "STATUS"
+        ],
+        "rows": [
+          [
+            "01",
+            "Basic",
+            "Open"
+          ],
+          [
+            "02",
+            "Plus",
+            "Review"
+          ],
+          [
+            "03",
+            "Pro",
+            "Ready"
+          ]
+        ],
+        "highlightCells": [
+          "2:2"
+        ]
+      }
+    },
+    "inputProperties": {
+      "headers": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "required": true,
+          "maxLength": 24
+        },
+        "required": true,
+        "minLength": 1
+      },
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "required": false,
+            "maxLength": 40
+          },
+          "required": true,
+          "minLength": 1
+        },
+        "required": true,
+        "minLength": 1
+      },
+      "revealBy": {
+        "type": "string",
+        "enum": [
+          "row",
+          "column",
+          "cell"
+        ]
+      },
+      "highlightCells": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "required": true
+        },
+        "required": true,
+        "minLength": 0
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "headers",
+      "rows",
+      "highlightCells"
+    ],
+    "defaultValues": {
+      "headers": [
+        "LEVEL",
+        "ACCESS",
+        "STATUS"
+      ],
+      "rows": [
+        [
+          "01",
+          "Basic",
+          "Open"
+        ],
+        [
+          "02",
+          "Plus",
+          "Review"
+        ],
+        [
+          "03",
+          "Pro",
+          "Ready"
+        ]
+      ],
+      "revealBy": "row",
+      "highlightCells": [
+        "2:2"
+      ],
+      "color": "var(--vdk-accent)"
+    }
+  },
+  {
+    "displayNumber": 26,
+    "id": "C031",
+    "name": "Animated Stamp Effect",
+    "category": "cell",
+    "description": "지정한 위치에 도장이 찍히며 문구가 나타납니다.",
+    "executionId": "C031",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C031",
+      "props": {
+        "text": "VERIFIED",
+        "shape": "oval",
+        "angleDeg": -8
+      }
+    },
+    "publicExample": {
+      "id": "C031",
+      "props": {
+        "text": "VERIFIED",
+        "shape": "oval",
+        "angleDeg": -8
+      }
+    },
+    "inputProperties": {
+      "text": {
+        "type": "string",
+        "required": true,
+        "maxLength": 24
+      },
+      "shape": {
+        "type": "string",
+        "enum": [
+          "circle",
+          "rectangle",
+          "oval"
+        ]
+      },
+      "inkColor": {
+        "type": "string",
+        "required": false
+      },
+      "angleDeg": {
+        "type": "number",
+        "min": -45,
+        "max": 45
+      },
+      "position": {
+        "type": "array"
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "text"
+    ],
+    "defaultValues": {
+      "text": "APPROVED",
+      "shape": "oval",
+      "inkColor": "var(--vdk-text)",
+      "angleDeg": -9,
+      "position": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  {
+    "displayNumber": 27,
+    "id": "C032",
+    "name": "Animated Scroll Unfold",
+    "category": "tissue",
+    "description": "두루마리를 가로나 세로로 펼쳐 안쪽 이미지나 문구를 보여 줍니다.",
+    "executionId": "C032",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C032",
+      "props": {
+        "image": "/design-kit/assets/terrain-mono.svg"
+      }
+    },
+    "publicExample": {
+      "id": "C032",
+      "props": {
+        "image": "/assets/terrain-mono.svg"
+      }
+    },
+    "inputProperties": {
+      "sourceType": {
+        "type": "string",
+        "enum": [
+          "image",
+          "text"
+        ]
+      },
+      "image": {
+        "type": "string",
+        "required": false
+      },
+      "text": {
+        "type": "string",
+        "required": false,
+        "maxLength": 160
+      },
+      "orientation": {
+        "type": "string",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "paperColor": {
+        "type": "string",
+        "required": false
+      },
+      "inkColor": {
+        "type": "string",
+        "required": false
+      },
+      "rollerColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "sourceType": "image",
+      "image": "",
+      "text": "Your message here",
+      "orientation": "horizontal",
+      "paperColor": "#F5F5F5",
+      "inkColor": "#111111",
+      "rollerColor": "#737373"
+    }
+  },
+  {
+    "displayNumber": 28,
+    "id": "C033",
+    "name": "Animated Selective Opacity",
+    "category": "animation",
+    "description": "선택한 항목의 불투명도를 낮춰 나머지 항목이 더 잘 보이도록 합니다.",
+    "executionId": "C033",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C033",
+      "props": {
+        "items": [
+          {
+            "id": "a",
+            "label": "Primary",
+            "icon": "●"
+          },
+          {
+            "id": "b",
+            "label": "Excluded",
+            "icon": "◆"
+          },
+          {
+            "id": "c",
+            "label": "Control",
+            "icon": "▲"
+          }
+        ],
+        "targets": [
+          "b"
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "C033",
+      "props": {
+        "items": [
+          {
+            "id": "a",
+            "label": "Primary",
+            "icon": "●"
+          },
+          {
+            "id": "b",
+            "label": "Excluded",
+            "icon": "◆"
+          },
+          {
+            "id": "c",
+            "label": "Control",
+            "icon": "▲"
+          }
+        ],
+        "targets": [
+          "b"
+        ]
+      }
+    },
+    "inputProperties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "required": true
+            },
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 32
+            },
+            "icon": {
+              "type": "string",
+              "required": false
+            },
+            "image": {
+              "type": "string",
+              "required": false
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 1
+      },
+      "targets": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "required": true
+        },
+        "required": true,
+        "minLength": 0
+      },
+      "saturation": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "brightness": {
+        "type": "number",
+        "min": 0,
+        "max": 2
+      },
+      "opacity": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "items",
+      "targets"
+    ],
+    "defaultValues": {
+      "items": [
+        {
+          "id": "a",
+          "label": "Keep",
+          "icon": "●"
+        },
+        {
+          "id": "b",
+          "label": "Exclude",
+          "icon": "◆"
+        },
+        {
+          "id": "c",
+          "label": "Compare",
+          "icon": "▲"
+        }
+      ],
+      "targets": [
+        "b"
+      ],
+      "opacity": 0.48
+    }
+  },
+  {
+    "displayNumber": 29,
+    "id": "C034",
+    "name": "Animated Object Transfer",
+    "category": "animation",
+    "description": "항목이 한 그룹에서 다른 그룹으로 직선이나 곡선을 따라 이동합니다.",
+    "executionId": "C034",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C034",
+      "props": {
+        "groups": [
+          "COLLECT",
+          "ANALYZE",
+          "PUBLISH"
+        ],
+        "item": "SAMPLE",
+        "fromGroup": 0,
+        "toGroup": 2,
+        "path": "arc"
+      }
+    },
+    "publicExample": {
+      "id": "C034",
+      "props": {
+        "groups": [
+          "COLLECT",
+          "ANALYZE",
+          "PUBLISH"
+        ],
+        "item": "SAMPLE",
+        "fromGroup": 0,
+        "toGroup": 2,
+        "path": "arc"
+      }
+    },
+    "inputProperties": {
+      "groups": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "required": true,
+          "maxLength": 24
+        },
+        "required": true,
+        "minLength": 2
+      },
+      "item": {
+        "type": "string",
+        "required": true,
+        "maxLength": 32
+      },
+      "fromGroup": {
+        "type": "number",
+        "min": 0,
+        "max": 9,
+        "integer": true
+      },
+      "toGroup": {
+        "type": "number",
+        "min": 0,
+        "max": 9,
+        "integer": true
+      },
+      "path": {
+        "type": "string",
+        "enum": [
+          "line",
+          "arc"
+        ]
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "groups",
+      "item"
+    ],
+    "defaultValues": {
+      "groups": [
+        "TEAM A",
+        "TEAM B"
+      ],
+      "item": "MEMBER",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "path": "arc",
+      "color": "var(--vdk-accent)"
+    }
+  },
+  {
+    "displayNumber": 30,
+    "id": "C035",
+    "name": "Animated Staircase Progression",
+    "category": "tissue",
+    "description": "항목을 계단으로 배치하고 현재 단계까지 이동하는 모션으로 진행 상황을 보여 줍니다.",
+    "executionId": "C035",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C035",
+      "props": {
+        "steps": [
+          "START",
+          "LEARN",
+          "PRACTICE",
+          "MASTER"
+        ],
+        "currentStep": 3
+      }
+    },
+    "publicExample": {
+      "id": "C035",
+      "props": {
+        "steps": [
+          "START",
+          "LEARN",
+          "PRACTICE",
+          "MASTER"
+        ],
+        "currentStep": 3
+      }
+    },
+    "inputProperties": {
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "required": true,
+          "maxLength": 32
+        },
+        "required": true,
+        "minLength": 2
+      },
+      "icon": {
+        "type": "string",
+        "required": false
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down"
+        ]
+      },
+      "jump": {
+        "type": "number",
+        "min": 0,
+        "max": 80
+      },
+      "currentStep": {
+        "type": "number",
+        "min": 0,
+        "max": 20,
+        "integer": true
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "steps"
+    ],
+    "defaultValues": {
+      "steps": [
+        "START",
+        "LEVEL 1",
+        "LEVEL 2",
+        "MASTER"
+      ],
+      "icon": "star",
+      "direction": "up",
+      "jump": 34,
+      "currentStep": 3,
+      "color": "var(--vdk-primary)"
+    }
+  },
+  {
+    "displayNumber": 31,
+    "id": "C036",
+    "name": "Animated Calendar Marking",
+    "category": "tissue",
+    "description": "월간 달력에서 지정한 기간과 강조 날짜를 차례로 표시합니다.",
+    "executionId": "C036",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C036",
+      "props": {
+        "year": 2026,
+        "month": 12,
+        "startDay": 4,
+        "endDay": 14,
+        "highlights": [
+          7,
+          14
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "C036",
+      "props": {
+        "year": 2026,
+        "month": 12,
+        "startDay": 4,
+        "endDay": 14,
+        "highlights": [
+          7,
+          14
+        ]
+      }
+    },
+    "inputProperties": {
+      "year": {
+        "type": "number",
+        "min": 1970,
+        "max": 2200,
+        "integer": true
+      },
+      "month": {
+        "type": "number",
+        "min": 1,
+        "max": 12,
+        "integer": true
+      },
+      "startDay": {
+        "type": "number",
+        "min": 1,
+        "max": 31,
+        "integer": true
+      },
+      "endDay": {
+        "type": "number",
+        "min": 1,
+        "max": 31,
+        "integer": true
+      },
+      "highlights": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "min": 1,
+          "max": 31,
+          "integer": true
+        },
+        "required": true
+      },
+      "markStyle": {
+        "type": "string",
+        "enum": [
+          "fill",
+          "check",
+          "x"
+        ]
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "highlights"
+    ],
+    "defaultValues": {
+      "year": 2026,
+      "month": 12,
+      "startDay": 3,
+      "endDay": 12,
+      "highlights": [
+        7,
+        12
+      ],
+      "markStyle": "check",
+      "color": "var(--vdk-accent)"
+    }
+  },
+  {
+    "displayNumber": 32,
+    "id": "C037",
+    "name": "Animated Segmented Indicator",
+    "category": "tissue",
+    "description": "값에 맞춰 게이지의 칸이 차오르고, 현재 수치가 아래에 표시됩니다.",
+    "executionId": "C037",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C037",
+      "props": {
+        "count": 24,
+        "value": 72,
+        "threshold": 60
+      }
+    },
+    "publicExample": {
+      "id": "C037",
+      "props": {
+        "count": 24,
+        "value": 72,
+        "threshold": 60
+      }
+    },
+    "inputProperties": {
+      "count": {
+        "type": "number",
+        "min": 2,
+        "max": 80,
+        "integer": true
+      },
+      "value": {
+        "type": "number"
+      },
+      "min": {
+        "type": "number"
+      },
+      "max": {
+        "type": "number"
+      },
+      "threshold": {
+        "type": "number"
+      },
+      "thresholdText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 24
+      },
+      "activeColor": {
+        "type": "string",
+        "required": false
+      },
+      "warningColor": {
+        "type": "string",
+        "required": false
+      },
+      "inactiveColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "count": 24,
+      "value": 68,
+      "min": 0,
+      "max": 100,
+      "threshold": 60,
+      "thresholdText": "THRESHOLD",
+      "activeColor": "var(--vdk-primary)",
+      "warningColor": "var(--vdk-accent)",
+      "inactiveColor": "var(--vdk-secondary)"
+    }
+  },
+  {
+    "displayNumber": 33,
+    "id": "C038",
+    "name": "Animated Door Reveal",
+    "category": "tissue",
+    "description": "두 문짝이 열리며 뒤에 놓인 텍스트나 이미지가 나타납니다.",
+    "executionId": "C038",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C038",
+      "props": {
+        "content": "The next opportunity is open."
+      }
+    },
+    "publicExample": {
+      "id": "C038",
+      "props": {
+        "content": "The next opportunity is open."
+      }
+    },
+    "inputProperties": {
+      "content": {
+        "type": "string",
+        "required": false,
+        "maxLength": 300
+      },
+      "image": {
+        "type": "string",
+        "required": false
+      },
+      "panels": {
+        "type": "number",
+        "min": 1,
+        "max": 2,
+        "integer": true
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "doorColor": {
+        "type": "string",
+        "required": false
+      },
+      "interiorColor": {
+        "type": "string",
+        "required": false
+      },
+      "lightColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "content": "A new scene is waiting inside.",
+      "image": "",
+      "direction": "horizontal",
+      "doorColor": "var(--vdk-secondary)",
+      "interiorColor": "var(--vdk-background)"
+    }
+  },
+  {
+    "displayNumber": 34,
+    "id": "C039",
+    "name": "Animated Benefit Checklist",
+    "category": "tissue",
+    "description": "목록을 순서대로 보여 주며 각 항목에 통과·실패·대기 상태를 표시합니다.",
+    "executionId": "C039",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C039",
+      "props": {
+        "items": [
+          {
+            "text": "Priority access",
+            "status": "pass",
+            "icon": "◆"
+          },
+          {
+            "text": "Flexible hours",
+            "status": "pass",
+            "icon": "◐"
+          },
+          {
+            "text": "Final review",
+            "status": "pending",
+            "icon": "□"
+          }
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "C039",
+      "props": {
+        "items": [
+          {
+            "text": "Priority access",
+            "status": "pass",
+            "icon": "◆"
+          },
+          {
+            "text": "Flexible hours",
+            "status": "pass",
+            "icon": "◐"
+          },
+          {
+            "text": "Final review",
+            "status": "pending",
+            "icon": "□"
+          }
+        ]
+      }
+    },
+    "inputProperties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "required": true,
+              "maxLength": 72
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "pending"
+              ]
+            },
+            "icon": {
+              "type": "string",
+              "required": false
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 1
+      },
+      "accentColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "items"
+    ],
+    "defaultValues": {
+      "items": [
+        {
+          "text": "Priority access",
+          "status": "pass",
+          "icon": "◆"
+        },
+        {
+          "text": "Flexible schedule",
+          "status": "pass",
+          "icon": "◐"
+        },
+        {
+          "text": "Final review",
+          "status": "pending",
+          "icon": "□"
+        }
+      ],
+      "accentColor": "var(--vdk-primary)"
+    }
+  },
+  {
+    "displayNumber": 35,
+    "id": "C040",
+    "name": "Animated Clock Movement",
+    "category": "tissue",
+    "description": "시곗바늘이 지정한 시작 시각에서 종료 시각까지 움직여 시간의 흐름을 보여 줍니다.",
+    "executionId": "C040",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C040",
+      "props": {
+        "startMinutes": 540,
+        "endMinutes": 1020
+      }
+    },
+    "publicExample": {
+      "id": "C040",
+      "props": {
+        "startMinutes": 540,
+        "endMinutes": 1020
+      }
+    },
+    "inputProperties": {
+      "startMinutes": {
+        "type": "number",
+        "min": 0,
+        "max": 1439
+      },
+      "endMinutes": {
+        "type": "number",
+        "min": 0,
+        "max": 1439
+      },
+      "showSeconds": {
+        "type": "boolean"
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "forward",
+          "reverse"
+        ]
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "startMinutes": 540,
+      "endMinutes": 1020,
+      "showSeconds": true,
+      "direction": "forward",
+      "color": "var(--vdk-primary)"
+    }
+  },
+  {
+    "displayNumber": 36,
+    "id": "C042",
+    "name": "Animated Badge Promotion",
+    "category": "tissue",
+    "description": "시작 등급에서 목표 등급으로 배지가 바뀌며 승급을 보여 줍니다.",
+    "executionId": "C042",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C042",
+      "props": {
+        "fromIndex": 0,
+        "toIndex": 3
+      }
+    },
+    "publicExample": {
+      "id": "C042",
+      "props": {
+        "fromIndex": 0,
+        "toIndex": 3
+      }
+    },
+    "inputProperties": {
+      "levels": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 32
+            },
+            "icon": {
+              "type": "string",
+              "required": true
+            },
+            "color": {
+              "type": "string",
+              "required": true
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 1
+      },
+      "fromIndex": {
+        "type": "number",
+        "min": 0,
+        "max": 20,
+        "integer": true
+      },
+      "toIndex": {
+        "type": "number",
+        "min": 0,
+        "max": 20,
+        "integer": true
+      },
+      "glow": {
+        "type": "number",
+        "min": 0,
+        "max": 60
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "levels"
+    ],
+    "defaultValues": {
+      "levels": [
+        {
+          "label": "BRONZE",
+          "icon": "Ⅰ",
+          "color": "#525252"
+        },
+        {
+          "label": "SILVER",
+          "icon": "Ⅱ",
+          "color": "#737373"
+        },
+        {
+          "label": "GOLD",
+          "icon": "Ⅲ",
+          "color": "#A3A3A3"
+        },
+        {
+          "label": "STAR",
+          "icon": "★",
+          "color": "#D4D4D4"
+        }
+      ],
+      "fromIndex": 0,
+      "toIndex": 3,
+      "glow": 0
+    }
+  },
+  {
+    "displayNumber": 37,
+    "id": "C043",
+    "name": "Animated Profile Card",
+    "category": "tissue",
+    "description": "인물 이미지와 이름, 역할, 소개를 프로필 카드로 배치해 보여 줍니다.",
+    "executionId": "C043",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C043",
+      "props": {
+        "image": "/design-kit/assets/atlas-portrait.svg",
+        "name": "Alex Kim",
+        "role": "Creative Director",
+        "description": "Stories, systems, and motion design."
+      }
+    },
+    "publicExample": {
+      "id": "C043",
+      "props": {
+        "image": "/assets/atlas-portrait.svg",
+        "name": "Alex Kim",
+        "role": "Creative Director",
+        "description": "Stories, systems, and motion design."
+      }
+    },
+    "inputProperties": {
+      "image": {
+        "type": "string",
+        "required": false
+      },
+      "name": {
+        "type": "string",
+        "required": true,
+        "maxLength": 32
+      },
+      "role": {
+        "type": "string",
+        "required": false,
+        "maxLength": 48
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "maxLength": 240
+      },
+      "layout": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right",
+          "stack"
+        ]
+      },
+      "accentColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "name"
+    ],
+    "defaultValues": {
+      "image": "",
+      "name": "Alex Kim",
+      "role": "Creative Director",
+      "description": "Stories, systems, and motion design.",
+      "layout": "left",
+      "accentColor": "var(--vdk-primary)"
+    }
+  },
+  {
+    "displayNumber": 38,
+    "id": "C044",
+    "name": "Animated Card Grid",
+    "category": "tissue",
+    "description": "여러 카드를 지정한 열 수로 배치하고 제목·본문·아이콘이 있는 카드를 순서대로 보여 줍니다.",
+    "executionId": "C044",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C044",
+      "props": {
+        "columns": 2,
+        "items": [
+          {
+            "title": "Type",
+            "text": "Readable hierarchy",
+            "icon": "Aa",
+            "color": "var(--vdk-primary)"
+          },
+          {
+            "title": "Color",
+            "text": "Clear meaning",
+            "icon": "●",
+            "color": "var(--vdk-primary)"
+          },
+          {
+            "title": "Motion",
+            "text": "Guided attention",
+            "icon": "↗",
+            "color": "var(--vdk-primary)"
+          },
+          {
+            "title": "Data",
+            "text": "Useful evidence",
+            "icon": "◆",
+            "color": "var(--vdk-primary)"
+          }
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "C044",
+      "props": {
+        "columns": 2,
+        "items": [
+          {
+            "title": "Type",
+            "text": "Readable hierarchy",
+            "icon": "Aa",
+            "color": "var(--vdk-primary)"
+          },
+          {
+            "title": "Color",
+            "text": "Clear meaning",
+            "icon": "●",
+            "color": "var(--vdk-primary)"
+          },
+          {
+            "title": "Motion",
+            "text": "Guided attention",
+            "icon": "↗",
+            "color": "var(--vdk-primary)"
+          },
+          {
+            "title": "Data",
+            "text": "Useful evidence",
+            "icon": "◆",
+            "color": "var(--vdk-primary)"
+          }
+        ]
+      }
+    },
+    "inputProperties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "required": true,
+              "maxLength": 56
+            },
+            "text": {
+              "type": "string",
+              "required": false,
+              "maxLength": 120
+            },
+            "icon": {
+              "type": "string",
+              "required": false
+            },
+            "color": {
+              "type": "string",
+              "required": false
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 1
+      },
+      "columns": {
+        "type": "number",
+        "min": 1,
+        "max": 6,
+        "integer": true
+      },
+      "gap": {
+        "type": "number",
+        "min": 0,
+        "max": 48
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "items"
+    ],
+    "defaultValues": {
+      "items": [
+        {
+          "title": "Sunrise",
+          "text": "Warm start",
+          "icon": "●",
+          "color": "var(--vdk-primary)"
+        },
+        {
+          "title": "Bloom",
+          "text": "Growth",
+          "icon": "✦",
+          "color": "var(--vdk-primary)"
+        },
+        {
+          "title": "Flow",
+          "text": "Momentum",
+          "icon": "≈",
+          "color": "var(--vdk-primary)"
+        },
+        {
+          "title": "Signal",
+          "text": "Clarity",
+          "icon": "◆",
+          "color": "var(--vdk-primary)"
+        }
+      ],
+      "columns": 2,
+      "gap": 14
+    }
+  },
+  {
+    "displayNumber": 39,
+    "id": "C046",
+    "name": "Animated Quote Layout",
+    "category": "tissue",
+    "description": "인용문과 화자 및 출처를 함께 보여 줍니다. 인용부호 스타일과 정렬을 조절할 수 있습니다.",
+    "executionId": "C046",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C046",
+      "props": {
+        "quote": "Good design makes a complex idea feel clear.",
+        "attribution": "Design principle",
+        "source": "Video Design Kit"
+      }
+    },
+    "publicExample": {
+      "id": "C046",
+      "props": {
+        "quote": "Good design makes a complex idea feel clear.",
+        "attribution": "Design principle",
+        "source": "Video Design Kit"
+      }
+    },
+    "inputProperties": {
+      "quote": {
+        "type": "string",
+        "required": true,
+        "maxLength": 260
+      },
+      "attribution": {
+        "type": "string",
+        "required": false,
+        "maxLength": 48
+      },
+      "source": {
+        "type": "string",
+        "required": false,
+        "maxLength": 90
+      },
+      "markStyle": {
+        "type": "string",
+        "enum": [
+          "curly",
+          "line",
+          "minimal"
+        ]
+      },
+      "align": {
+        "type": "string",
+        "enum": [
+          "left",
+          "center",
+          "right"
+        ]
+      },
+      "color": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "quote"
+    ],
+    "defaultValues": {
+      "quote": "Good design makes a complex idea feel clear.",
+      "attribution": "Design principle",
+      "source": "Video Design Kit",
+      "markStyle": "curly",
+      "align": "left",
+      "color": "var(--vdk-accent)"
+    }
+  },
+  {
+    "displayNumber": 40,
+    "id": "C047",
+    "name": "Animated Map Region Highlight",
+    "category": "animation",
+    "description": "지도에 정의된 지역 중 선택한 영역을 강조해 위치와 범위를 보여 줍니다.",
+    "executionId": "C047",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C047",
+      "props": {
+        "highlightIds": [
+          "central"
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "C047",
+      "props": {
+        "highlightIds": [
+          "central"
+        ]
+      }
+    },
+    "inputProperties": {
+      "regions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "required": true
+            },
+            "label": {
+              "type": "string",
+              "required": false,
+              "maxLength": 32
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array"
+              },
+              "required": true,
+              "minLength": 3
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 1
+      },
+      "highlightIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "required": true
+        },
+        "required": true,
+        "minLength": 0
+      },
+      "fill": {
+        "type": "string",
+        "required": false
+      },
+      "stroke": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "regions",
+      "highlightIds"
+    ],
+    "defaultValues": {
+      "regions": [
+        {
+          "id": "west",
+          "label": "West",
+          "points": [
+            [
+              0.21,
+              0.23
+            ],
+            [
+              0.28,
+              0.15
+            ],
+            [
+              0.36,
+              0.19
+            ],
+            [
+              0.33,
+              0.32
+            ],
+            [
+              0.4,
+              0.42
+            ],
+            [
+              0.36,
+              0.56
+            ],
+            [
+              0.39,
+              0.68
+            ],
+            [
+              0.31,
+              0.76
+            ],
+            [
+              0.23,
+              0.72
+            ],
+            [
+              0.22,
+              0.64
+            ],
+            [
+              0.13,
+              0.61
+            ],
+            [
+              0.16,
+              0.53
+            ],
+            [
+              0.09,
+              0.48
+            ],
+            [
+              0.13,
+              0.42
+            ],
+            [
+              0.11,
+              0.33
+            ],
+            [
+              0.18,
+              0.34
+            ]
+          ]
+        },
+        {
+          "id": "central",
+          "label": "Central",
+          "points": [
+            [
+              0.36,
+              0.19
+            ],
+            [
+              0.44,
+              0.13
+            ],
+            [
+              0.51,
+              0.17
+            ],
+            [
+              0.58,
+              0.14
+            ],
+            [
+              0.64,
+              0.22
+            ],
+            [
+              0.61,
+              0.33
+            ],
+            [
+              0.66,
+              0.45
+            ],
+            [
+              0.61,
+              0.56
+            ],
+            [
+              0.65,
+              0.68
+            ],
+            [
+              0.56,
+              0.72
+            ],
+            [
+              0.5,
+              0.83
+            ],
+            [
+              0.43,
+              0.79
+            ],
+            [
+              0.39,
+              0.68
+            ],
+            [
+              0.36,
+              0.56
+            ],
+            [
+              0.4,
+              0.42
+            ],
+            [
+              0.33,
+              0.32
+            ]
+          ]
+        },
+        {
+          "id": "east",
+          "label": "East",
+          "points": [
+            [
+              0.64,
+              0.22
+            ],
+            [
+              0.72,
+              0.19
+            ],
+            [
+              0.77,
+              0.26
+            ],
+            [
+              0.85,
+              0.24
+            ],
+            [
+              0.91,
+              0.33
+            ],
+            [
+              0.87,
+              0.41
+            ],
+            [
+              0.93,
+              0.47
+            ],
+            [
+              0.87,
+              0.53
+            ],
+            [
+              0.88,
+              0.59
+            ],
+            [
+              0.81,
+              0.62
+            ],
+            [
+              0.78,
+              0.71
+            ],
+            [
+              0.71,
+              0.76
+            ],
+            [
+              0.65,
+              0.68
+            ],
+            [
+              0.61,
+              0.56
+            ],
+            [
+              0.66,
+              0.45
+            ],
+            [
+              0.61,
+              0.33
+            ]
+          ]
+        }
+      ],
+      "highlightIds": [
+        "central"
+      ],
+      "fill": "var(--vdk-primary)",
+      "stroke": "var(--vdk-text)"
+    }
+  },
+  {
+    "displayNumber": 41,
+    "id": "C049",
+    "name": "Before & After Comparison",
+    "category": "tissue",
+    "description": "두 이미지를 나란히 겹쳐 놓고 경계를 움직여 전후 차이를 비교합니다.",
+    "executionId": "C049",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C049",
+      "props": {
+        "beforeImage": "/design-kit/assets/watershed-before.svg",
+        "afterImage": "/design-kit/assets/watershed-after.svg"
+      }
+    },
+    "publicExample": {
+      "id": "C049",
+      "props": {
+        "beforeImage": "/assets/watershed-before.svg",
+        "afterImage": "/assets/watershed-after.svg"
+      }
+    },
+    "inputProperties": {
+      "beforeImage": {
+        "type": "string",
+        "required": false
+      },
+      "afterImage": {
+        "type": "string",
+        "required": false
+      },
+      "beforeLabel": {
+        "type": "string",
+        "required": false,
+        "maxLength": 24
+      },
+      "afterLabel": {
+        "type": "string",
+        "required": false,
+        "maxLength": 24
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "startRatio": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "ratio": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "handleColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "beforeImage": "",
+      "afterImage": "",
+      "direction": "horizontal",
+      "startRatio": 0,
+      "handleColor": "#ffffff"
+    }
+  },
+  {
+    "displayNumber": 42,
+    "id": "C050",
+    "name": "Animated Paper Tear Transition",
+    "category": "transition",
+    "description": "종이가 찢어지는 경계가 선택한 방향으로 이동하며 다음 장면을 드러냅니다.",
+    "executionId": "C050",
+    "previewDurationMs": 900,
+    "example": {
+      "id": "C050",
+      "props": {
+        "fromText": "ARCHIVE",
+        "toText": "THE NEXT CHAPTER",
+        "direction": "right",
+        "seed": "fixture-tear"
+      }
+    },
+    "publicExample": {
+      "id": "C050",
+      "props": {
+        "fromText": "ARCHIVE",
+        "toText": "THE NEXT CHAPTER",
+        "direction": "right",
+        "seed": "fixture-tear"
+      }
+    },
+    "inputProperties": {
+      "fromText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "toText": {
+        "type": "string",
+        "required": false,
+        "maxLength": 60
+      },
+      "fromImage": {
+        "type": "string",
+        "required": false
+      },
+      "toImage": {
+        "type": "string",
+        "required": false
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right",
+          "up",
+          "down"
+        ]
+      },
+      "edgeAmplitude": {
+        "type": "number",
+        "min": 1,
+        "max": 20
+      },
+      "seed": {
+        "type": "string",
+        "required": false
+      },
+      "shadow": {
+        "type": "number",
+        "min": 0,
+        "max": 40
+      },
+      "paperColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "fromText": "CHAPTER 01",
+      "toText": "CHAPTER 02",
+      "fromImage": "",
+      "toImage": "",
+      "direction": "right",
+      "edgeAmplitude": 7,
+      "seed": "paper-tear",
+      "shadow": 18,
+      "paperColor": "#F5F5F5"
+    }
+  }
+]
