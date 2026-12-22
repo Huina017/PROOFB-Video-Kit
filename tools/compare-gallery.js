@@ -24,6 +24,8 @@ const server=createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
 const requested=process.env.COMPARE_IDS?.split(',');
+const reviewDirectory=process.env.COMPARE_REVIEW_DIR;
+if(reviewDirectory)await mkdir(reviewDirectory,{recursive:true});
 const sourceCatalog=JSON.parse(await readFile(join(publicRoot,'src/registry/catalog.json')));
 const companyCatalog=JSON.parse(await readFile(join(companyRoot,'lib/design-kit-catalog.json')));
 if(sourceCatalog.map(item=>item.id).join()!==companyCatalog.map(item=>item.id).join()){
@@ -66,15 +68,17 @@ for(const item of catalog){
         };
         const instance=runtime.createComponent({id,props:replaceAssets(props),theme:{preset:'modern',tokens:{}},viewport:{width:960,height:540}});
         document.getElementById('host').append(instance.element);
-        instance.renderAt(duration*ratio);
+        await instance.renderAtAsync(duration*ratio);
         await document.fonts.ready;
         await Promise.all([...instance.element.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
         const surface=instance.element.querySelector('.vdk-particle-surface');
         if(surface?.ready) await surface.ready;
-        instance.renderAt(duration*ratio);
+        await instance.renderAtAsync(duration*ratio);
         return {duration,html:instance.element.outerHTML.length};
       },{id:sideItem.executionId,...preview,ratio,modulePath,assetsPath});
-      pair.push({state,png:await page.locator('#host').screenshot()});
+      const png=await page.locator('#host').screenshot();
+      if(reviewDirectory&&ratio===.75&&Number(item.id.slice(1))>=95)await writeFile(join(reviewDirectory,item.id+'-'+side+'.png'),png);
+      pair.push({state,png});
     }
     frames.push({ratio,equal:pair[0].png.equals(pair[1].png),durationEqual:pair[0].state.duration===pair[1].state.duration});
   }

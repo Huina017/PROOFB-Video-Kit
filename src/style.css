@@ -1,4 +1,4 @@
-﻿.vdk{position:relative;display:grid;place-items:center;isolation:isolate;container-type:inline-size;width:100%;height:100%;box-sizing:border-box;overflow:hidden;background:var(--vdk-texture),var(--vdk-background);color:var(--vdk-text);font:var(--vdk-font-weight) var(--vdk-font-size)/var(--vdk-line-height) var(--vdk-font-family);letter-spacing:var(--vdk-letter-spacing);overflow-wrap:anywhere}
+.vdk{position:relative;display:grid;place-items:center;isolation:isolate;container-type:inline-size;width:100%;height:100%;box-sizing:border-box;overflow:hidden;background:var(--vdk-texture),var(--vdk-background);color:var(--vdk-text);font:var(--vdk-font-weight) var(--vdk-font-size)/var(--vdk-line-height) var(--vdk-font-family);letter-spacing:var(--vdk-letter-spacing);overflow-wrap:anywhere}
 .vdk *{box-sizing:border-box}
 .vdk-layer,.vdk-stage,.vdk-image,.vdk-connection{width:100%;height:100%;min-width:0;min-height:0}
 .vdk-layer{display:grid;place-items:center}
@@ -418,3 +418,37 @@
 /* Gallery 32: keep the configured threshold position and the dashed mark. */
 .vdk-c037 .vdk-segment-bar{--threshold-extension:clamp(12px,1.8cqw,20px)}
 .vdk-c037 .vdk-segment-threshold:before{border-left-width:3.5px;filter:drop-shadow(-2px 0 0 var(--vdk-background)) drop-shadow(2px 0 0 var(--vdk-background))}
+
+/* Device frames use a fixed design plane scaled into the output viewport. */
+.vdk-device-stage,.vdk-cursor-stage{position:relative;width:100%;height:100%;overflow:hidden}
+.vdk-device,.vdk-device *{box-sizing:border-box}
+.vdk-device{position:absolute;transform-origin:center;perspective:1300px}
+.vdk-device-panel{position:absolute;top:0;left:0;background:var(--device-color);border:1px solid #ffffff45;isolation:isolate}
+.vdk-device[data-shadow=true] .vdk-device-panel{box-shadow:0 14px 32px #0005}
+.vdk-device-screen{position:absolute;overflow:hidden;background:var(--screen-color);isolation:isolate}
+.vdk-device-plane,.vdk-device-slot,.vdk-device-media{position:absolute;top:0;left:0}
+.vdk-device-media{width:100%;height:100%;display:block;max-width:none;transform-origin:center}
+.vdk-device-slot[hidden]{display:none}
+.vdk-device-phone .vdk-device-panel{border-radius:34px;outline:1px solid #0007}
+.vdk-device-phone .vdk-device-screen{border-radius:27px}
+.vdk-phone-camera{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:50px;height:13px;background:#101216;border-radius:30px;border:1px solid #333943}
+.vdk-phone-camera::after{content:"";position:absolute;right:5px;top:3px;width:5px;height:5px;border-radius:50%;background:#363c4c}
+.vdk-device-phone[data-orientation=horizontal] .vdk-phone-camera{top:50%;left:14px;transform:translate(-35%,-50%) rotate(90deg)}
+.vdk-phone-key{position:absolute;right:-3px;top:29%;width:3px;height:57px;background:var(--device-color);border-radius:2px}
+.vdk-device-monitor .vdk-device-panel{border-radius:13px}
+.vdk-device-monitor .vdk-device-screen{border-radius:4px}
+.vdk-monitor-mount{position:absolute;bottom:0;height:94px;left:50%;width:34%;transform:translateX(-50%);display:grid;justify-items:center;z-index:-1}
+.vdk-monitor-mount i,.vdk-monitor-mount b{background:var(--device-color);border:1px solid #ffffff24;display:block}
+.vdk-monitor-mount i{width:26%;height:77px;border-radius:0 0 6px 6px}
+.vdk-monitor-mount b{width:100%;height:15px;border-radius:8px 8px 3px 3px}
+.vdk-device-browser{--window-bar:#292c32;--window-tab:#383c44;--window-ink:#eef0f5;--window-edge:#555963}
+.vdk-device-browser[data-mode=light]{--window-bar:#e5e8ed;--window-tab:#fdfdfe;--window-ink:#22262c;--window-edge:#b9c0cb}
+.vdk-device-browser .vdk-device-panel{overflow:hidden;border-color:color-mix(in srgb,var(--device-color) 50%,var(--window-edge));background:var(--window-bar)}
+.vdk-window-chrome{position:absolute;top:0;left:0;right:0;color:var(--window-ink);font:500 14px/1 system-ui,sans-serif}
+.vdk-window-tabs{height:34px;display:flex;align-items:end;gap:20px;padding:0 12px}
+.vdk-window-controls{display:flex;align-items:center;gap:6px;align-self:center}
+.vdk-window-controls i{width:8px;height:8px;border-radius:50%;background:var(--window-edge)}
+.vdk-window-tab{padding:8px 14px;min-width:130px;max-width:60%;height:28px;background:var(--window-tab);border-radius:8px 8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vdk-window-address{height:38px;display:flex;align-items:center;padding:0 15px;margin:0 10px;border-radius:7px;background:var(--window-tab);white-space:nowrap;overflow:hidden}
+.vdk-cursor-stage{pointer-events:none}
+.vdk-cursor-stage>svg{display:block;width:100%;height:100%;overflow:visible}

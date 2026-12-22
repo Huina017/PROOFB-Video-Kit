@@ -45,7 +45,26 @@ export function validate(schema, props) {
   for(const [key,rule] of Object.entries(schema)) validateValue(rule,props[key],key);
 }
 
-export function createInstance(definition, input = {}) {
+const assetProperties=new Set([
+  'src','image','icon','mediaSrc','fromImage','toImage','beforeImage','afterImage','frontImage','backImage',
+  'leftPhoto','rightPhoto','nextLeftPhoto','nextRightPhoto','recordPhoto','instantPhoto'
+]);
+
+function resolveAssetPaths(value,root,key,seen=new WeakMap()) {
+  if(typeof value==='string')return assetProperties.has(key)&&value.startsWith('/assets/')?root+value:value;
+  if(!value||typeof value!=='object'||key==='children')return value;
+  if(!Array.isArray(value)&&Object.getPrototypeOf(value)!==Object.prototype)return value;
+  if(seen.has(value))return seen.get(value);
+  const entries=Object.entries(value);
+  const resolved=Array.isArray(value)?[]:{};
+  seen.set(value,resolved);
+  for(const [name,item] of entries){
+    Object.defineProperty(resolved,name,{value:resolveAssetPaths(item,root,name,seen),enumerable:true,writable:true,configurable:true});
+  }
+  return resolved;
+}
+
+export function createInstance(definition, input = {}, composition) {
   const element = html('div',definition.transparentSurface?'vdk vdk-transparent-surface':'vdk');
   const scope=createIdScope(definition.id);
   let config = {props:{},animations:[], ...input};
@@ -78,7 +97,9 @@ export function createInstance(definition, input = {}) {
         direction:{type:'string',enum:['left','right','up','down']},distance:{type:'number'},from:{type:'number'},
         to:{type:'number'},angleDeg:{type:'number'},origin:{type:'string'}},Object.fromEntries(Object.entries(motion).filter(([key])=>key!=='type')));
     }
-    const view = definition.build(props,theme,{scope,viewport});
+    composition?.validate(props.children);
+    const resolvedProps = next.assetRoot ? resolveAssetPaths(props,next.assetRoot) : props;
+    const view = definition.build(resolvedProps,theme,{scope,viewport,spawnChild:composition?.spawnChild});
     const layers = next.animations.map(() => html('div','vdk-layer'));
     const root = layers[0] ?? view.element;
     layers.forEach((layer,i) => layer.append(layers[i+1] ?? view.element));
@@ -130,6 +151,10 @@ export function createInstance(definition, input = {}) {
   }
   return {
     element,renderAt,pause,
+    async renderAtAsync(timeMs) {
+      renderAt(timeMs);
+      if (!disposed) await state.view.waitForFrame?.(cursor);
+    },
     update(patch) {
       if (!disposed) install({...config,...patch,props:{...config.props,...patch.props}});
     },

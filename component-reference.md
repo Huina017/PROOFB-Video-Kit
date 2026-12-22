@@ -1,6 +1,6 @@
 # 영상 제작용 컴포넌트 참고서
 
-공개 갤러리 순서대로 60종을 정리했다. **원본 ID**는 카탈로그의 `id`이며, **실행 ID**는 `createComponent()`에 전달하는 `executionId`다. 공개 목록에 없는 `C056`, `C058`은 내부 런타임에 남아 있다.
+공개 갤러리 순서대로 64종을 정리했다. **원본 ID**는 카탈로그의 `id`이며, **실행 ID**는 `createComponent()`에 전달하는 `executionId`다. 공개 목록에 없는 `C056`, `C058`은 내부 런타임에 남아 있다.
 
 - 공개 순서와 예시 [카탈로그](src/registry/catalog.json), 입력 계약과 기본값 [API 레지스트리](src/registry/api.json)
 - 실행과 갱신 [런타임 진입점](src/index.js), [인스턴스·입력 검증](src/core/instance.js), [스키마](src/core/schema.js), [글자 수 제한](src/core/text-limits.js)
@@ -95,6 +95,10 @@
 | 58 | `C091` | `C091` | Route Trace |
 | 59 | `C092` | `C092` | Parallel Progress |
 | 60 | `C094` | `C094` | Image Match Cut |
+| 61 | `C095` | `C095` | Smartphone Frame |
+| 62 | `C096` | `C096` | Monitor Frame |
+| 63 | `C098` | `C098` | Browser Window |
+| 64 | `C099` | `C099` | Mouse Cursor |
 
 ## 01 · C001 · Vertical Slide Transition
 
@@ -3282,6 +3286,252 @@
   },
   "theme": {
     "preset": "modern"
+  },
+  "viewport": {
+    "width": 960,
+    "height": 540
+  }
+}
+```
+
+## 61 · C095 · Smartphone Frame
+
+세로·가로, 전면 카메라 표시, 기기 색상, 내부 이미지·영상, 화면 스크롤과 자식 레이어.
+
+좌표, 시간, 이미지·영상 입력과 하위 배열의 상세 스키마는 [디바이스 조합 가이드](docs/device-composition.md)와 [API 레지스트리](src/registry/api.json)를 참고한다.
+
+| 키 | 자료형 | 기본값 | 범위 |
+| --- | --- | --- | --- |
+| `frameX` | `number` | `0.5` | 최소 0 · 최대 1 |
+| `frameY` | `number` | `0.5` | 최소 0 · 최대 1 |
+| `frameScale` | `number` | `0.95` | 최소 0.1 · 최대 1.5 |
+| `frameRotation` | `number` | `0` | 최소 -180 · 최대 180 |
+| `deviceColor` | `string` | `"#3a3e45"` | — |
+| `screenColor` | `string` | `"#12151b"` | — |
+| `shadowEnabled` | `boolean` | `false` | — |
+| `enterEffect` | `string` | `"none"` | none, fade, scale, slide |
+| `exitEffect` | `string` | `"none"` | none, fade, scale, slide |
+| `enterMs` | `number` | `320` | 최소 0 · 최대 3600000 |
+| `exitMs` | `number` | `320` | 최소 0 · 최대 3600000 |
+| `mediaKind` | `string` | `"auto"` | auto, image, video |
+| `mediaSrc` | `string` | `""` | — |
+| `mediaFit` | `string` | `"cover"` | contain, cover, fill |
+| `mediaX` | `number` | `0` | 최소 -1 · 최대 1 |
+| `mediaY` | `number` | `0` | 최소 -1 · 최대 1 |
+| `mediaZoom` | `number` | `1` | 최소 0.1 · 최대 5 |
+| `videoStartMs` | `number` | `0` | 최소 0 · 최대 3600000 |
+| `videoSpeed` | `number` | `1` | 최소 0.1 · 최대 4 |
+| `videoLoop` | `boolean` | `false` | — |
+| `scrollDirection` | `string` | `"none"` | none, down, up, right, left |
+| `scrollFrom` | `number` | `0` | 최소 0 · 최대 1 |
+| `scrollTo` | `number` | `1` | 최소 0 · 최대 1 |
+| `scrollStartMs` | `number` | `300` | 최소 0 · 최대 3600000 |
+| `scrollDurationMs` | `number` | `1700` | 최소 0 · 최대 3600000 |
+| `contentLength` | `number` | `1` | 최소 1 · 최대 12 |
+| `children` | `array` | `[]` | 최대 12개 |
+| `durationMs` | `number` | `2400` | 최소 0 |
+| `delayMs` | `number` | — | 최소 0 |
+| `holdDurationMs` | `number` | — | 최소 0 |
+| `repeat` | `integer` | — | 최소 0 |
+| `speed` | `number` | — | 최소 0.01 |
+| `easing` | `string` | `"linear"` | linear, easeIn, easeOut, easeInOut |
+| `orientation` | `string` | `"vertical"` | vertical, horizontal |
+| `showCamera` | `boolean` | `true` | — |
+
+```json
+{
+  "id": "C095",
+  "props": {
+    "orientation": "vertical",
+    "mediaSrc": "/assets/terrain.svg",
+    "scrollDirection": "down",
+    "contentLength": 1.8,
+    "durationMs": 2400
+  },
+  "viewport": {
+    "width": 960,
+    "height": 540
+  }
+}
+```
+
+## 62 · C096 · Monitor Frame
+
+다섯 가지 화면 비율, 받침대 표시, 기기 색상, 내부 이미지·영상, 화면 스크롤과 자식 레이어.
+
+좌표, 시간, 이미지·영상 입력과 하위 배열의 상세 스키마는 [디바이스 조합 가이드](docs/device-composition.md)와 [API 레지스트리](src/registry/api.json)를 참고한다.
+
+| 키 | 자료형 | 기본값 | 범위 |
+| --- | --- | --- | --- |
+| `frameX` | `number` | `0.5` | 최소 0 · 최대 1 |
+| `frameY` | `number` | `0.5` | 최소 0 · 최대 1 |
+| `frameScale` | `number` | `0.95` | 최소 0.1 · 최대 1.5 |
+| `frameRotation` | `number` | `0` | 최소 -180 · 최대 180 |
+| `deviceColor` | `string` | `"#3a3e45"` | — |
+| `screenColor` | `string` | `"#12151b"` | — |
+| `shadowEnabled` | `boolean` | `false` | — |
+| `enterEffect` | `string` | `"none"` | none, fade, scale, slide |
+| `exitEffect` | `string` | `"none"` | none, fade, scale, slide |
+| `enterMs` | `number` | `320` | 최소 0 · 최대 3600000 |
+| `exitMs` | `number` | `320` | 최소 0 · 최대 3600000 |
+| `mediaKind` | `string` | `"auto"` | auto, image, video |
+| `mediaSrc` | `string` | `""` | — |
+| `mediaFit` | `string` | `"cover"` | contain, cover, fill |
+| `mediaX` | `number` | `0` | 최소 -1 · 최대 1 |
+| `mediaY` | `number` | `0` | 최소 -1 · 최대 1 |
+| `mediaZoom` | `number` | `1` | 최소 0.1 · 최대 5 |
+| `videoStartMs` | `number` | `0` | 최소 0 · 최대 3600000 |
+| `videoSpeed` | `number` | `1` | 최소 0.1 · 최대 4 |
+| `videoLoop` | `boolean` | `false` | — |
+| `scrollDirection` | `string` | `"none"` | none, down, up, right, left |
+| `scrollFrom` | `number` | `0` | 최소 0 · 최대 1 |
+| `scrollTo` | `number` | `1` | 최소 0 · 최대 1 |
+| `scrollStartMs` | `number` | `300` | 최소 0 · 최대 3600000 |
+| `scrollDurationMs` | `number` | `1700` | 최소 0 · 최대 3600000 |
+| `contentLength` | `number` | `1` | 최소 1 · 최대 12 |
+| `children` | `array` | `[]` | 최대 12개 |
+| `durationMs` | `number` | `2400` | 최소 0 |
+| `delayMs` | `number` | — | 최소 0 |
+| `holdDurationMs` | `number` | — | 최소 0 |
+| `repeat` | `integer` | — | 최소 0 |
+| `speed` | `number` | — | 최소 0.01 |
+| `easing` | `string` | `"linear"` | linear, easeIn, easeOut, easeInOut |
+| `aspectRatio` | `string` | `"16:9"` | 16:9, 16:10, 21:9, 4:3, 1:1 |
+| `showStand` | `boolean` | `true` | — |
+
+```json
+{
+  "id": "C096",
+  "props": {
+    "mediaSrc": "/assets/watershed-after.svg",
+    "aspectRatio": "16:9",
+    "durationMs": 2400
+  },
+  "viewport": {
+    "width": 960,
+    "height": 540
+  }
+}
+```
+
+## 63 · C098 · Browser Window
+
+탭 문구·주소, 창 크기와 둥글기, 밝은·어두운 테마, 화면 스크롤과 자식 레이어.
+
+좌표, 시간, 이미지·영상 입력과 하위 배열의 상세 스키마는 [디바이스 조합 가이드](docs/device-composition.md)와 [API 레지스트리](src/registry/api.json)를 참고한다.
+
+| 키 | 자료형 | 기본값 | 범위 |
+| --- | --- | --- | --- |
+| `frameX` | `number` | `0.5` | 최소 0 · 최대 1 |
+| `frameY` | `number` | `0.5` | 최소 0 · 최대 1 |
+| `frameScale` | `number` | `0.95` | 최소 0.1 · 최대 1.5 |
+| `frameRotation` | `number` | `0` | 최소 -180 · 최대 180 |
+| `deviceColor` | `string` | `"#3a3e45"` | — |
+| `screenColor` | `string` | `"#12151b"` | — |
+| `shadowEnabled` | `boolean` | `false` | — |
+| `enterEffect` | `string` | `"none"` | none, fade, scale, slide |
+| `exitEffect` | `string` | `"none"` | none, fade, scale, slide |
+| `enterMs` | `number` | `320` | 최소 0 · 최대 3600000 |
+| `exitMs` | `number` | `320` | 최소 0 · 최대 3600000 |
+| `mediaKind` | `string` | `"auto"` | auto, image, video |
+| `mediaSrc` | `string` | `""` | — |
+| `mediaFit` | `string` | `"cover"` | contain, cover, fill |
+| `mediaX` | `number` | `0` | 최소 -1 · 최대 1 |
+| `mediaY` | `number` | `0` | 최소 -1 · 최대 1 |
+| `mediaZoom` | `number` | `1` | 최소 0.1 · 최대 5 |
+| `videoStartMs` | `number` | `0` | 최소 0 · 최대 3600000 |
+| `videoSpeed` | `number` | `1` | 최소 0.1 · 최대 4 |
+| `videoLoop` | `boolean` | `false` | — |
+| `scrollDirection` | `string` | `"none"` | none, down, up, right, left |
+| `scrollFrom` | `number` | `0` | 최소 0 · 최대 1 |
+| `scrollTo` | `number` | `1` | 최소 0 · 최대 1 |
+| `scrollStartMs` | `number` | `300` | 최소 0 · 최대 3600000 |
+| `scrollDurationMs` | `number` | `1700` | 최소 0 · 최대 3600000 |
+| `contentLength` | `number` | `1` | 최소 1 · 최대 12 |
+| `children` | `array` | `[]` | 최대 12개 |
+| `durationMs` | `number` | `2400` | 최소 0 |
+| `delayMs` | `number` | — | 최소 0 |
+| `holdDurationMs` | `number` | — | 최소 0 |
+| `repeat` | `integer` | — | 최소 0 |
+| `speed` | `number` | — | 최소 0.01 |
+| `easing` | `string` | `"linear"` | linear, easeIn, easeOut, easeInOut |
+| `url` | `string` | `"example.com"` | 최대 160글자 |
+| `tabName` | `string` | `"새 탭"` | 최대 56글자 |
+| `showAddressBar` | `boolean` | `true` | — |
+| `showTabs` | `boolean` | `true` | — |
+| `windowTheme` | `string` | `"dark"` | light, dark |
+| `windowWidth` | `number` | `720` | 최소 300 · 최대 1200 |
+| `windowHeight` | `number` | `438` | 최소 180 · 최대 1000 |
+| `windowRadius` | `number` | `16` | 최소 0 · 최대 60 |
+
+```json
+{
+  "id": "C098",
+  "props": {
+    "tabName": "프로젝트",
+    "url": "example.com/project",
+    "mediaSrc": "/assets/terrain-mono.svg",
+    "scrollDirection": "down",
+    "contentLength": 1.6,
+    "windowTheme": "light",
+    "durationMs": 2400
+  },
+  "viewport": {
+    "width": 960,
+    "height": 540
+  }
+}
+```
+
+## 64 · C099 · Mouse Cursor
+
+화살표·손·텍스트 커서, 선형·곡선 경로, 경유점 대기, 클릭·더블클릭·드래그와 파동·강조.
+
+좌표, 시간, 이미지·영상 입력과 하위 배열의 상세 스키마는 [디바이스 조합 가이드](docs/device-composition.md)와 [API 레지스트리](src/registry/api.json)를 참고한다.
+
+| 키 | 자료형 | 기본값 | 범위 |
+| --- | --- | --- | --- |
+| `cursorType` | `string` | `"arrow"` | arrow, hand, text |
+| `coordinateSpace` | `string` | `"stage"` | stage, screen |
+| `start` | `object` | `{"x":0.17,"y":0.25}` | — |
+| `end` | `object` | `{"x":0.72,"y":0.68,"holdMs":420,"action":"click"}` | — |
+| `waypoints` | `array` | `[]` | 최대 18개 |
+| `clicks` | `array` | `[]` | 최대 18개 |
+| `cursorPath` | `string` | `"curve"` | straight, curve |
+| `clickEffect` | `string` | `"ripple"` | none, ripple, highlight |
+| `cursorSize` | `number` | `42` | 최소 12 · 최대 120 |
+| `cursorColor` | `string` | `"#fbfbfb"` | — |
+| `outlineColor` | `string` | `"#171717"` | — |
+| `durationMs` | `number` | `2600` | 최소 0 |
+| `delayMs` | `number` | — | 최소 0 |
+| `holdDurationMs` | `number` | — | 최소 0 |
+| `repeat` | `integer` | — | 최소 0 |
+| `speed` | `number` | — | 최소 0.01 |
+| `easing` | `string` | `"easeInOut"` | linear, easeIn, easeOut, easeInOut |
+
+```json
+{
+  "id": "C099",
+  "props": {
+    "waypoints": [
+      {
+        "x": 0.43,
+        "y": 0.56,
+        "holdMs": 350,
+        "action": "click"
+      }
+    ],
+    "start": {
+      "x": 0.24,
+      "y": 0.27
+    },
+    "end": {
+      "x": 0.72,
+      "y": 0.68,
+      "holdMs": 500,
+      "action": "doubleClick"
+    },
+    "durationMs": 2800
   },
   "viewport": {
     "width": 960,

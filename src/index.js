@@ -11,6 +11,8 @@ import {transitions} from './transitions/index.js';
 import {specials,effectPreviews} from './core/special.js';
 import {createInstance,invalid} from './core/instance.js';
 import {vol2} from './components/vol2.js';
+import {deviceFrames} from './components/device-frames.js';
+import {mouseCursor} from './components/mouse-cursor.js';
 import {expansionOne} from './components/expansion-one.js';
 import {expansionTwo} from './components/expansion-two.js';
 import {expansionThree} from './components/expansion-three.js';
@@ -23,11 +25,40 @@ export {normalizeRange,thresholdIndex} from './core/range.js';
 export {createIdScope} from './core/identity.js';
 export {themes} from './themes/index.js';
 
-export const definitions = Object.assign(Object.create(null),cells,tissues,transitions,specials,effectPreviews,vol2,expansionOne,expansionTwo,expansionThree,expansionFour,expansionFive,expansionSix,expansionEight,expansionNine,{C094});
+export const definitions = Object.assign(Object.create(null),cells,tissues,transitions,specials,effectPreviews,vol2,expansionOne,expansionTwo,expansionThree,expansionFour,expansionFive,expansionSix,expansionEight,expansionNine,{C094},deviceFrames,{C099:mouseCursor});
 for(const [id,definition] of Object.entries(definitions)) {
   definitions[id]={...definition,schema:withTextLimits(definition.schema,id)};
 }
+const maxDepth=5;
+const maxChildren=32;
+
+function checkComposition(children,path='children',depth=0,parents=new Set(),count={children:0}) {
+  if(!Array.isArray(children)||!children.length)return;
+  if(depth>=maxDepth||parents.has(children))throw invalid(path,'Composition exceeds its nesting limit or contains a cycle');
+  parents.add(children);
+  children.forEach((child,index)=>{
+    const key=path+'['+index+']';
+    if(++count.children>maxChildren)throw invalid(key,'Composition exceeds 32 children');
+    if(!child || typeof child!=='object'||Array.isArray(child))throw invalid(key,'Expected a component descriptor');
+    if(!definitions[child.id])throw invalid(key+'.id','Unknown component ID');
+    checkComposition(child.props?.children,key+'.props.children',depth+1,parents,count);
+  });
+  parents.delete(children);
+}
+
 export function createComponent({id,...input}={}) {
-  if (!definitions[id]) throw invalid('id','Unknown component ID');
-  return createInstance({...definitions[id],id},input);
+  const definition=definitions[id];
+  if (!definition) throw invalid('id','Unknown component ID');
+  const composition=Object.hasOwn(deviceFrames,id)?{
+    validate:checkComposition,
+    spawnChild(child,viewport,index){
+      try{
+        return createComponent({id:child.id,props:child.props,theme:child.theme,viewport,assetRoot:input.assetRoot});
+      }catch(error){
+        if(error.code==='INVALID_INPUT')error.propertyPath='children['+index+'].props.'+error.propertyPath;
+        throw error;
+      }
+    }
+  }:undefined;
+  return createInstance({...definition,id},input,composition);
 }

@@ -7309,5 +7309,1256 @@
       "durationMs": 2800,
       "easing": "linear"
     }
+  },
+  {
+    "displayNumber": 61,
+    "id": "C095",
+    "name": "Smartphone Frame",
+    "category": "scene",
+    "description": "스마트폰 프레임 안에 이미지·영상과 장면을 넣고 화면을 스크롤합니다.",
+    "executionId": "C095",
+    "previewDurationMs": 2400,
+    "example": {
+      "id": "C095",
+      "props": {
+        "orientation": "vertical",
+        "mediaSrc": "/assets/terrain.svg",
+        "scrollDirection": "down",
+        "contentLength": 1.8
+      }
+    },
+    "publicExample": {
+      "id": "C095",
+      "props": {
+        "orientation": "vertical",
+        "mediaSrc": "/assets/terrain.svg",
+        "scrollDirection": "down",
+        "contentLength": 1.8
+      }
+    },
+    "inputProperties": {
+      "frameX": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "frameY": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "frameScale": {
+        "type": "number",
+        "min": 0.1,
+        "max": 1.5
+      },
+      "frameRotation": {
+        "type": "number",
+        "min": -180,
+        "max": 180
+      },
+      "deviceColor": {
+        "type": "string",
+        "required": false
+      },
+      "screenColor": {
+        "type": "string",
+        "required": false
+      },
+      "shadowEnabled": {
+        "type": "boolean"
+      },
+      "enterEffect": {
+        "type": "string",
+        "enum": [
+          "none",
+          "fade",
+          "scale",
+          "slide"
+        ]
+      },
+      "exitEffect": {
+        "type": "string",
+        "enum": [
+          "none",
+          "fade",
+          "scale",
+          "slide"
+        ]
+      },
+      "enterMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "exitMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "mediaKind": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "image",
+          "video"
+        ]
+      },
+      "mediaSrc": {
+        "type": "string",
+        "required": false
+      },
+      "mediaFit": {
+        "type": "string",
+        "enum": [
+          "contain",
+          "cover",
+          "fill"
+        ]
+      },
+      "mediaX": {
+        "type": "number",
+        "min": -1,
+        "max": 1
+      },
+      "mediaY": {
+        "type": "number",
+        "min": -1,
+        "max": 1
+      },
+      "mediaZoom": {
+        "type": "number",
+        "min": 0.1,
+        "max": 5
+      },
+      "videoStartMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "videoSpeed": {
+        "type": "number",
+        "min": 0.1,
+        "max": 4
+      },
+      "videoLoop": {
+        "type": "boolean"
+      },
+      "scrollDirection": {
+        "type": "string",
+        "enum": [
+          "none",
+          "down",
+          "up",
+          "right",
+          "left"
+        ]
+      },
+      "scrollFrom": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "scrollTo": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "scrollStartMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "scrollDurationMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "contentLength": {
+        "type": "number",
+        "min": 1,
+        "max": 12
+      },
+      "children": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "required": true
+            },
+            "props": {
+              "type": "object"
+            },
+            "theme": {
+              "type": "object"
+            },
+            "space": {
+              "type": "string",
+              "enum": [
+                "content",
+                "screen",
+                "stage"
+              ]
+            },
+            "x": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "y": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "width": {
+              "type": "number",
+              "min": 0.01,
+              "max": 1
+            },
+            "height": {
+              "type": "number",
+              "min": 0.01,
+              "max": 1
+            },
+            "startMs": {
+              "type": "number",
+              "min": 0,
+              "max": 3600000
+            },
+            "endMs": {
+              "type": "number",
+              "min": 0,
+              "max": 3600000
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": false,
+        "maxLength": 12
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      },
+      "orientation": {
+        "type": "string",
+        "enum": [
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "showCamera": {
+        "type": "boolean"
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "frameX": 0.5,
+      "frameY": 0.5,
+      "frameScale": 0.95,
+      "frameRotation": 0,
+      "deviceColor": "#3a3e45",
+      "screenColor": "#12151b",
+      "shadowEnabled": false,
+      "enterEffect": "none",
+      "exitEffect": "none",
+      "enterMs": 320,
+      "exitMs": 320,
+      "mediaKind": "auto",
+      "mediaSrc": "",
+      "mediaFit": "cover",
+      "mediaX": 0,
+      "mediaY": 0,
+      "mediaZoom": 1,
+      "videoStartMs": 0,
+      "videoSpeed": 1,
+      "videoLoop": false,
+      "scrollDirection": "none",
+      "scrollFrom": 0,
+      "scrollTo": 1,
+      "scrollStartMs": 300,
+      "scrollDurationMs": 1700,
+      "contentLength": 1,
+      "children": [],
+      "durationMs": 2400,
+      "easing": "linear",
+      "orientation": "vertical",
+      "showCamera": true
+    }
+  },
+  {
+    "displayNumber": 62,
+    "id": "C096",
+    "name": "Monitor Frame",
+    "category": "scene",
+    "description": "화면 비율과 받침대를 설정하는 데스크톱 모니터입니다.",
+    "executionId": "C096",
+    "previewDurationMs": 2400,
+    "example": {
+      "id": "C096",
+      "props": {
+        "mediaSrc": "/assets/watershed-after.svg",
+        "aspectRatio": "16:9"
+      }
+    },
+    "publicExample": {
+      "id": "C096",
+      "props": {
+        "mediaSrc": "/assets/watershed-after.svg",
+        "aspectRatio": "16:9"
+      }
+    },
+    "inputProperties": {
+      "frameX": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "frameY": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "frameScale": {
+        "type": "number",
+        "min": 0.1,
+        "max": 1.5
+      },
+      "frameRotation": {
+        "type": "number",
+        "min": -180,
+        "max": 180
+      },
+      "deviceColor": {
+        "type": "string",
+        "required": false
+      },
+      "screenColor": {
+        "type": "string",
+        "required": false
+      },
+      "shadowEnabled": {
+        "type": "boolean"
+      },
+      "enterEffect": {
+        "type": "string",
+        "enum": [
+          "none",
+          "fade",
+          "scale",
+          "slide"
+        ]
+      },
+      "exitEffect": {
+        "type": "string",
+        "enum": [
+          "none",
+          "fade",
+          "scale",
+          "slide"
+        ]
+      },
+      "enterMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "exitMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "mediaKind": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "image",
+          "video"
+        ]
+      },
+      "mediaSrc": {
+        "type": "string",
+        "required": false
+      },
+      "mediaFit": {
+        "type": "string",
+        "enum": [
+          "contain",
+          "cover",
+          "fill"
+        ]
+      },
+      "mediaX": {
+        "type": "number",
+        "min": -1,
+        "max": 1
+      },
+      "mediaY": {
+        "type": "number",
+        "min": -1,
+        "max": 1
+      },
+      "mediaZoom": {
+        "type": "number",
+        "min": 0.1,
+        "max": 5
+      },
+      "videoStartMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "videoSpeed": {
+        "type": "number",
+        "min": 0.1,
+        "max": 4
+      },
+      "videoLoop": {
+        "type": "boolean"
+      },
+      "scrollDirection": {
+        "type": "string",
+        "enum": [
+          "none",
+          "down",
+          "up",
+          "right",
+          "left"
+        ]
+      },
+      "scrollFrom": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "scrollTo": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "scrollStartMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "scrollDurationMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "contentLength": {
+        "type": "number",
+        "min": 1,
+        "max": 12
+      },
+      "children": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "required": true
+            },
+            "props": {
+              "type": "object"
+            },
+            "theme": {
+              "type": "object"
+            },
+            "space": {
+              "type": "string",
+              "enum": [
+                "content",
+                "screen",
+                "stage"
+              ]
+            },
+            "x": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "y": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "width": {
+              "type": "number",
+              "min": 0.01,
+              "max": 1
+            },
+            "height": {
+              "type": "number",
+              "min": 0.01,
+              "max": 1
+            },
+            "startMs": {
+              "type": "number",
+              "min": 0,
+              "max": 3600000
+            },
+            "endMs": {
+              "type": "number",
+              "min": 0,
+              "max": 3600000
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": false,
+        "maxLength": 12
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      },
+      "aspectRatio": {
+        "type": "string",
+        "enum": [
+          "16:9",
+          "16:10",
+          "21:9",
+          "4:3",
+          "1:1"
+        ]
+      },
+      "showStand": {
+        "type": "boolean"
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "frameX": 0.5,
+      "frameY": 0.5,
+      "frameScale": 0.95,
+      "frameRotation": 0,
+      "deviceColor": "#3a3e45",
+      "screenColor": "#12151b",
+      "shadowEnabled": false,
+      "enterEffect": "none",
+      "exitEffect": "none",
+      "enterMs": 320,
+      "exitMs": 320,
+      "mediaKind": "auto",
+      "mediaSrc": "",
+      "mediaFit": "cover",
+      "mediaX": 0,
+      "mediaY": 0,
+      "mediaZoom": 1,
+      "videoStartMs": 0,
+      "videoSpeed": 1,
+      "videoLoop": false,
+      "scrollDirection": "none",
+      "scrollFrom": 0,
+      "scrollTo": 1,
+      "scrollStartMs": 300,
+      "scrollDurationMs": 1700,
+      "contentLength": 1,
+      "children": [],
+      "durationMs": 2400,
+      "easing": "linear",
+      "aspectRatio": "16:9",
+      "showStand": true
+    }
+  },
+  {
+    "displayNumber": 63,
+    "id": "C098",
+    "name": "Browser Window",
+    "category": "scene",
+    "description": "탭과 주소창이 있는 브라우저 안에서 긴 화면을 보여 줍니다.",
+    "executionId": "C098",
+    "previewDurationMs": 2400,
+    "example": {
+      "id": "C098",
+      "props": {
+        "tabName": "프로젝트",
+        "url": "example.com/project",
+        "mediaSrc": "/assets/terrain-mono.svg",
+        "scrollDirection": "down",
+        "contentLength": 1.6,
+        "windowTheme": "light"
+      }
+    },
+    "publicExample": {
+      "id": "C098",
+      "props": {
+        "tabName": "프로젝트",
+        "url": "example.com/project",
+        "mediaSrc": "/assets/terrain-mono.svg",
+        "scrollDirection": "down",
+        "contentLength": 1.6,
+        "windowTheme": "light"
+      }
+    },
+    "inputProperties": {
+      "frameX": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "frameY": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "frameScale": {
+        "type": "number",
+        "min": 0.1,
+        "max": 1.5
+      },
+      "frameRotation": {
+        "type": "number",
+        "min": -180,
+        "max": 180
+      },
+      "deviceColor": {
+        "type": "string",
+        "required": false
+      },
+      "screenColor": {
+        "type": "string",
+        "required": false
+      },
+      "shadowEnabled": {
+        "type": "boolean"
+      },
+      "enterEffect": {
+        "type": "string",
+        "enum": [
+          "none",
+          "fade",
+          "scale",
+          "slide"
+        ]
+      },
+      "exitEffect": {
+        "type": "string",
+        "enum": [
+          "none",
+          "fade",
+          "scale",
+          "slide"
+        ]
+      },
+      "enterMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "exitMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "mediaKind": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "image",
+          "video"
+        ]
+      },
+      "mediaSrc": {
+        "type": "string",
+        "required": false
+      },
+      "mediaFit": {
+        "type": "string",
+        "enum": [
+          "contain",
+          "cover",
+          "fill"
+        ]
+      },
+      "mediaX": {
+        "type": "number",
+        "min": -1,
+        "max": 1
+      },
+      "mediaY": {
+        "type": "number",
+        "min": -1,
+        "max": 1
+      },
+      "mediaZoom": {
+        "type": "number",
+        "min": 0.1,
+        "max": 5
+      },
+      "videoStartMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "videoSpeed": {
+        "type": "number",
+        "min": 0.1,
+        "max": 4
+      },
+      "videoLoop": {
+        "type": "boolean"
+      },
+      "scrollDirection": {
+        "type": "string",
+        "enum": [
+          "none",
+          "down",
+          "up",
+          "right",
+          "left"
+        ]
+      },
+      "scrollFrom": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "scrollTo": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "scrollStartMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "scrollDurationMs": {
+        "type": "number",
+        "min": 0,
+        "max": 3600000
+      },
+      "contentLength": {
+        "type": "number",
+        "min": 1,
+        "max": 12
+      },
+      "children": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "required": true
+            },
+            "props": {
+              "type": "object"
+            },
+            "theme": {
+              "type": "object"
+            },
+            "space": {
+              "type": "string",
+              "enum": [
+                "content",
+                "screen",
+                "stage"
+              ]
+            },
+            "x": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "y": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "width": {
+              "type": "number",
+              "min": 0.01,
+              "max": 1
+            },
+            "height": {
+              "type": "number",
+              "min": 0.01,
+              "max": 1
+            },
+            "startMs": {
+              "type": "number",
+              "min": 0,
+              "max": 3600000
+            },
+            "endMs": {
+              "type": "number",
+              "min": 0,
+              "max": 3600000
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": false,
+        "maxLength": 12
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      },
+      "url": {
+        "type": "string",
+        "required": false,
+        "maxLength": 160
+      },
+      "tabName": {
+        "type": "string",
+        "required": false,
+        "maxLength": 56
+      },
+      "showAddressBar": {
+        "type": "boolean"
+      },
+      "showTabs": {
+        "type": "boolean"
+      },
+      "windowTheme": {
+        "type": "string",
+        "enum": [
+          "light",
+          "dark"
+        ]
+      },
+      "windowWidth": {
+        "type": "number",
+        "min": 300,
+        "max": 1200
+      },
+      "windowHeight": {
+        "type": "number",
+        "min": 180,
+        "max": 1000
+      },
+      "windowRadius": {
+        "type": "number",
+        "min": 0,
+        "max": 60
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "frameX": 0.5,
+      "frameY": 0.5,
+      "frameScale": 0.95,
+      "frameRotation": 0,
+      "deviceColor": "#3a3e45",
+      "screenColor": "#12151b",
+      "shadowEnabled": false,
+      "enterEffect": "none",
+      "exitEffect": "none",
+      "enterMs": 320,
+      "exitMs": 320,
+      "mediaKind": "auto",
+      "mediaSrc": "",
+      "mediaFit": "cover",
+      "mediaX": 0,
+      "mediaY": 0,
+      "mediaZoom": 1,
+      "videoStartMs": 0,
+      "videoSpeed": 1,
+      "videoLoop": false,
+      "scrollDirection": "none",
+      "scrollFrom": 0,
+      "scrollTo": 1,
+      "scrollStartMs": 300,
+      "scrollDurationMs": 1700,
+      "contentLength": 1,
+      "children": [],
+      "durationMs": 2400,
+      "easing": "linear",
+      "url": "example.com",
+      "tabName": "새 탭",
+      "showAddressBar": true,
+      "showTabs": true,
+      "windowTheme": "dark",
+      "windowWidth": 720,
+      "windowHeight": 438,
+      "windowRadius": 16
+    }
+  },
+  {
+    "displayNumber": 64,
+    "id": "C099",
+    "name": "Mouse Cursor",
+    "category": "scene",
+    "description": "투명 레이어에서 커서가 경유점을 지나 클릭이나 드래그를 보여 줍니다.",
+    "executionId": "C099",
+    "previewDurationMs": 2800,
+    "example": {
+      "id": "C099",
+      "props": {
+        "waypoints": [
+          {
+            "x": 0.43,
+            "y": 0.56,
+            "holdMs": 350,
+            "action": "click"
+          }
+        ],
+        "start": {
+          "x": 0.24,
+          "y": 0.27
+        },
+        "end": {
+          "x": 0.72,
+          "y": 0.68,
+          "holdMs": 500,
+          "action": "doubleClick"
+        }
+      }
+    },
+    "publicExample": {
+      "id": "C099",
+      "props": {
+        "waypoints": [
+          {
+            "x": 0.43,
+            "y": 0.56,
+            "holdMs": 350,
+            "action": "click"
+          }
+        ],
+        "start": {
+          "x": 0.24,
+          "y": 0.27
+        },
+        "end": {
+          "x": 0.72,
+          "y": 0.68,
+          "holdMs": 500,
+          "action": "doubleClick"
+        }
+      }
+    },
+    "inputProperties": {
+      "cursorType": {
+        "type": "string",
+        "enum": [
+          "arrow",
+          "hand",
+          "text"
+        ]
+      },
+      "coordinateSpace": {
+        "type": "string",
+        "enum": [
+          "stage",
+          "screen"
+        ]
+      },
+      "start": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "required": true
+          },
+          "y": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "required": true
+          },
+          "holdMs": {
+            "type": "number",
+            "min": 0,
+            "max": 60000
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "none",
+              "click",
+              "doubleClick",
+              "drag"
+            ]
+          }
+        },
+        "required": true,
+        "additionalProperties": false
+      },
+      "end": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "required": true
+          },
+          "y": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "required": true
+          },
+          "holdMs": {
+            "type": "number",
+            "min": 0,
+            "max": 60000
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "none",
+              "click",
+              "doubleClick",
+              "drag"
+            ]
+          }
+        },
+        "required": true,
+        "additionalProperties": false
+      },
+      "waypoints": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "required": true
+            },
+            "y": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "required": true
+            },
+            "holdMs": {
+              "type": "number",
+              "min": 0,
+              "max": 60000
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "none",
+                "click",
+                "doubleClick",
+                "drag"
+              ]
+            }
+          },
+          "required": true,
+          "additionalProperties": false
+        },
+        "required": false,
+        "maxLength": 18
+      },
+      "clicks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "required": true
+            },
+            "y": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "required": true
+            },
+            "timeMs": {
+              "type": "number",
+              "min": 0,
+              "max": 3600000,
+              "required": true
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "click",
+                "doubleClick",
+                "drag"
+              ]
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": false,
+        "maxLength": 18
+      },
+      "cursorPath": {
+        "type": "string",
+        "enum": [
+          "straight",
+          "curve"
+        ]
+      },
+      "clickEffect": {
+        "type": "string",
+        "enum": [
+          "none",
+          "ripple",
+          "highlight"
+        ]
+      },
+      "cursorSize": {
+        "type": "number",
+        "min": 12,
+        "max": 120
+      },
+      "cursorColor": {
+        "type": "string",
+        "required": false
+      },
+      "outlineColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "start",
+      "end"
+    ],
+    "defaultValues": {
+      "cursorType": "arrow",
+      "coordinateSpace": "stage",
+      "start": {
+        "x": 0.17,
+        "y": 0.25
+      },
+      "end": {
+        "x": 0.72,
+        "y": 0.68,
+        "holdMs": 420,
+        "action": "click"
+      },
+      "waypoints": [],
+      "clicks": [],
+      "cursorPath": "curve",
+      "clickEffect": "ripple",
+      "cursorSize": 42,
+      "cursorColor": "#fbfbfb",
+      "outlineColor": "#171717",
+      "durationMs": 2600,
+      "easing": "easeInOut"
+    }
   }
 ]

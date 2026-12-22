@@ -1346,5 +1346,87 @@
         "easing": "linear"
       }
     }
+  },
+  {
+    "id": "C095",
+    "name": "Smartphone Frame",
+    "description": "스마트폰 프레임 안에 이미지·영상과 장면을 넣고 화면을 스크롤합니다.",
+    "category": "scene",
+    "executionId": "C095",
+    "previewDurationMs": 2400,
+    "example": {
+      "id": "C095",
+      "props": {
+        "orientation": "vertical",
+        "mediaSrc": "/assets/terrain.svg",
+        "scrollDirection": "down",
+        "contentLength": 1.8
+      }
+    }
+  },
+  {
+    "id": "C096",
+    "name": "Monitor Frame",
+    "description": "화면 비율과 받침대를 설정하는 데스크톱 모니터입니다.",
+    "category": "scene",
+    "executionId": "C096",
+    "previewDurationMs": 2400,
+    "example": {
+      "id": "C096",
+      "props": {
+        "mediaSrc": "/assets/watershed-after.svg",
+        "aspectRatio": "16:9"
+      }
+    }
+  },
+  {
+    "id": "C098",
+    "name": "Browser Window",
+    "description": "탭과 주소창이 있는 브라우저 안에서 긴 화면을 보여 줍니다.",
+    "category": "scene",
+    "executionId": "C098",
+    "previewDurationMs": 2400,
+    "example": {
+      "id": "C098",
+      "props": {
+        "tabName": "프로젝트",
+        "url": "example.com/project",
+        "mediaSrc": "/assets/terrain-mono.svg",
+        "scrollDirection": "down",
+        "contentLength": 1.6,
+        "windowTheme": "light"
+      }
+    }
+  },
+  {
+    "id": "C099",
+    "name": "Mouse Cursor",
+    "description": "투명 레이어에서 커서가 경유점을 지나 클릭이나 드래그를 보여 줍니다.",
+    "category": "scene",
+    "executionId": "C099",
+    "previewDurationMs": 2800,
+    "example": {
+      "id": "C099",
+      "props": {
+        "waypoints": [
+          {
+            "x": 0.43,
+            "y": 0.56,
+            "holdMs": 350,
+            "action": "click"
+          }
+        ],
+        "start": {
+          "x": 0.24,
+          "y": 0.27
+        },
+        "end": {
+          "x": 0.72,
+          "y": 0.68,
+          "holdMs": 500,
+          "action": "doubleClick"
+        }
+      }
+    }
   }
 ]

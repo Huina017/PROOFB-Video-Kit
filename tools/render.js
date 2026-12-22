@@ -24,7 +24,7 @@ for(const item of catalog){
       window.current?.destroy();
       window.current=createComponent({id:item.executionId,props,theme:{preset:'modern',tokens:{}},viewport:{width:960,height:540}});
       document.getElementById('stage').replaceChildren(window.current.element);
-      window.current.renderAt(duration*ratio);
+      await window.current.renderAtAsync(duration*ratio);
       await document.fonts.ready;
       await Promise.all([...window.current.element.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
     },{item,ratio});
