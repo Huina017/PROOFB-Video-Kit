@@ -2,7 +2,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {definitions} from '../src/index.js';
 
 const catalog=JSON.parse(await readFile(new URL('../src/registry/catalog.json',import.meta.url)));
-if(catalog.length!==42)throw Error('Expected 42 gallery entries');
+if(catalog.length!==60 || new Set(catalog.map(item=>item.id)).size!==60)throw Error('Expected 60 distinct gallery entries');
 const localAssets=value=>{
   if(typeof value==='string')return value.startsWith('/design-kit/assets/')?value.slice('/design-kit'.length):value;
   if(Array.isArray(value))return value.map(localAssets);

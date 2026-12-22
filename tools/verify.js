@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 import {serve} from './serve.js';
 
 const catalog=JSON.parse(await readFile(new URL('../src/registry/catalog.json',import.meta.url)));
-if(catalog.length!==42||new Set(catalog.map(item=>item.id)).size!==42) throw Error('Expected 42 distinct gallery components');
+if(catalog.length!==60||new Set(catalog.map(item=>item.id)).size!==60) throw Error('Expected 60 distinct gallery components');
 const server=await serve();
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1200,height:800}});

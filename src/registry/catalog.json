@@ -971,5 +971,380 @@
         "seed": "fixture-tear"
       }
     }
+  },
+  {
+    "id": "C051",
+    "name": "Converging Flow",
+    "category": "diagram",
+    "executionId": "C051",
+    "description": "여러 유입이 하나의 결과로 합쳐지는 흐름",
+    "previewDurationMs": 1200,
+    "example": {
+      "props": {
+        "streams": [
+          {
+            "value": 70,
+            "label": "유입 A"
+          },
+          {
+            "value": 45,
+            "label": "유입 B"
+          },
+          {
+            "value": 30,
+            "label": "유입 C"
+          }
+        ]
+      },
+      "id": "C051"
+    }
+  },
+  {
+    "id": "C053",
+    "name": "Cycle Diagram",
+    "category": "diagram",
+    "executionId": "C053",
+    "description": "반복되는 단계와 순환 경로",
+    "previewDurationMs": 1200,
+    "example": {
+      "props": {
+        "phases": [
+          {
+            "label": "수집"
+          },
+          {
+            "label": "처리"
+          },
+          {
+            "label": "활용"
+          }
+        ]
+      },
+      "id": "C053"
+    }
+  },
+  {
+    "id": "C055",
+    "name": "Layered Cross Section",
+    "category": "diagram",
+    "executionId": "C055",
+    "description": "대상의 층별 구조를 차례로 드러냄",
+    "previewDurationMs": 1200,
+    "example": {
+      "props": {
+        "layers": [
+          {
+            "label": "표면"
+          },
+          {
+            "label": "중간층"
+          },
+          {
+            "label": "기반"
+          }
+        ]
+      },
+      "id": "C055"
+    }
+  },
+  {
+    "id": "C059",
+    "name": "Object Turntable",
+    "category": "scene",
+    "executionId": "C059",
+    "description": "사물의 앞면과 뒷면을 회전해 보여 줌",
+    "previewDurationMs": 1200,
+    "example": {
+      "id": "C059",
+      "props": {
+        "backLabel": "뒷면",
+        "frontLabel": "앞면"
+      }
+    }
+  },
+  {
+    "id": "C060",
+    "name": "Perspective Path",
+    "category": "scene",
+    "executionId": "C060",
+    "description": "원근 공간에서 경유 지점을 따라 전진함",
+    "previewDurationMs": 1200,
+    "example": {
+      "id": "C060",
+      "props": {
+        "milestones": [
+          {
+            "label": "출발"
+          },
+          {
+            "label": "경유"
+          },
+          {
+            "label": "도착"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "C064",
+    "name": "Opening Book",
+    "category": "scene",
+    "executionId": "C064",
+    "description": "책장을 넘겨 다음 면을 보여 줌",
+    "previewDurationMs": 1200,
+    "example": {
+      "props": {
+        "rightPage": "다음",
+        "leftPage": "처음"
+      },
+      "id": "C064"
+    }
+  },
+  {
+    "id": "C066",
+    "name": "Vinyl Playback",
+    "category": "scene",
+    "executionId": "C066",
+    "description": "바늘이 내려오고 음반이 회전합니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C066",
+      "props": {
+        "turns": 2,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C067",
+    "name": "Padlock",
+    "category": "scene",
+    "executionId": "C067",
+    "description": "열쇠 구멍이 돌고 고리가 열리거나 잠깁니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C067",
+      "props": {
+        "action": "unlock",
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C068",
+    "name": "Instant Camera",
+    "category": "scene",
+    "executionId": "C068",
+    "description": "플래시가 터지고 사진이 배출되며 현상됩니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C068",
+      "props": {
+        "landscape": "day",
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C069",
+    "name": "Seedling Growth",
+    "category": "scene",
+    "executionId": "C069",
+    "description": "줄기가 자라는 위치에 맞춰 잎이 펼쳐집니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C069",
+      "props": {
+        "growth": 1,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C070",
+    "name": "Signal Dish",
+    "category": "scene",
+    "executionId": "C070",
+    "description": "접시 안테나에서 전파가 퍼집니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C070",
+      "props": {
+        "pulses": 2,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C073",
+    "name": "Crane Lift",
+    "category": "scene",
+    "executionId": "C073",
+    "description": "크레인이 화물을 들어 올린 뒤 옆으로 운반합니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C073",
+      "props": {
+        "lift": 0.88,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C074",
+    "name": "Eclipse Passage",
+    "category": "scene",
+    "executionId": "C074",
+    "description": "천체가 광원 앞을 지나가며 가려지는 정도가 바뀝니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C074",
+      "props": {
+        "coverage": 1,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C076",
+    "name": "Gear Mesh",
+    "category": "scene",
+    "executionId": "C076",
+    "description": "두 톱니바퀴가 맞물려 반대 방향과 다른 속도로 회전합니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C076",
+      "props": {
+        "direction": "forward",
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C089",
+    "name": "Compass Alignment",
+    "category": "scene",
+    "executionId": "C089",
+    "description": "나침반 바늘이 지정한 방향에 정렬됩니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C089",
+      "props": {
+        "heading": 67,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C091",
+    "name": "Route Trace",
+    "category": "scene",
+    "executionId": "C091",
+    "description": "이동 표식이 경유점을 따라 움직이고 지나온 경로가 남습니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C091",
+      "props": {
+        "stops": [
+          {
+            "x": 0.05,
+            "y": 0.75,
+            "label": "출발"
+          },
+          {
+            "x": 0.24,
+            "y": 0.28,
+            "label": "수거"
+          },
+          {
+            "x": 0.51,
+            "y": 0.51,
+            "label": "환승"
+          },
+          {
+            "x": 0.72,
+            "y": 0.22,
+            "label": "분류"
+          },
+          {
+            "x": 0.95,
+            "y": 0.48,
+            "label": "도착"
+          }
+        ],
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C092",
+    "name": "Parallel Progress",
+    "category": "scene",
+    "executionId": "C092",
+    "description": "한 시간축에서 여러 작업의 시작, 종료, 겹치는 구간을 함께 보여 줍니다.",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C092",
+      "props": {
+        "lanes": [
+          {
+            "label": "자료 수집",
+            "start": 0,
+            "end": 56
+          },
+          {
+            "label": "화면 제작",
+            "start": 18,
+            "end": 85
+          },
+          {
+            "label": "검수",
+            "start": 66,
+            "end": 100
+          }
+        ],
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    }
+  },
+  {
+    "id": "C094",
+    "name": "Image Match Cut",
+    "category": "transition",
+    "executionId": "C094",
+    "description": "두 이미지의 기준점을 맞춘 뒤 같은 위치에서 컷을 전환합니다.",
+    "previewDurationMs": 2800,
+    "example": {
+      "id": "C094",
+      "props": {
+        "before": {
+          "src": "/assets/watershed-before.svg",
+          "x": 0.335,
+          "y": 0.6,
+          "zoom": 1.65
+        },
+        "after": {
+          "src": "/assets/watershed-after.svg",
+          "x": 0.335,
+          "y": 0.55,
+          "zoom": 1.65
+        },
+        "cutPercent": 50,
+        "durationMs": 2800,
+        "easing": "linear"
+      }
+    }
   }
 ]

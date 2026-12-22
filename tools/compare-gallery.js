@@ -1,6 +1,6 @@
 import {createServer} from 'node:http';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {join,resolve,relative,extname,isAbsolute} from 'node:path';
+import {join,resolve,relative,extname,isAbsolute,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {galleryPreview} from '../src/gallery-preview.js';
@@ -24,7 +24,13 @@ const server=createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
 const requested=process.env.COMPARE_IDS?.split(',');
-const catalog=JSON.parse(await readFile(join(publicRoot,'src/registry/catalog.json'))).filter(item=>!requested||requested.includes(item.id));
+const sourceCatalog=JSON.parse(await readFile(join(publicRoot,'src/registry/catalog.json')));
+const companyCatalog=JSON.parse(await readFile(join(companyRoot,'lib/design-kit-catalog.json')));
+if(sourceCatalog.map(item=>item.id).join()!==companyCatalog.map(item=>item.id).join()){
+  throw Error('Public company and source catalogs differ in IDs or order');
+}
+const companyById=new Map(companyCatalog.map(item=>[item.id,item]));
+const catalog=sourceCatalog.filter(item=>!requested||requested.includes(item.id));
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1});
 const errors=[];
@@ -45,12 +51,10 @@ for(const item of catalog){
       const assetsPath=side==='company'?'/company/public/design-kit':'/public';
       await page.goto(base+(side==='company'?'/company/lib/design-kit-catalog.json':'/public/src/registry/catalog.json'),{waitUntil:'domcontentloaded'});
       await page.setContent(`<link rel="stylesheet" href="${base+stylePath}"><div id="host" style="width:960px;height:540px;container-type:size"></div>`);
-      const state=await page.evaluate(async({item,ratio,modulePath,assetsPath})=>{
+      const sideItem=side==='company'?companyById.get(item.id):item;
+      const preview=galleryPreview(sideItem);
+      const state=await page.evaluate(async({id,props,duration,ratio,modulePath,assetsPath})=>{
         const runtime=await import(modulePath);
-        const particle=await import(modulePath.replace('index.js','cells/particle-dissolution.js'));
-        const bubble=await import(modulePath.replace('index.js','cells/speech-bubble.js'));
-        const definition=runtime.definitions[item.executionId];
-        const props=structuredClone(item.example.props);
         const replaceAssets=value=>{
           if(typeof value==='string') {
             if(value.startsWith('/design-kit/assets/')) return assetsPath+value.slice('/design-kit'.length);
@@ -60,16 +64,8 @@ for(const item of catalog){
           if(value&&typeof value==='object') return Object.fromEntries(Object.entries(value).map(([key,val])=>[key,replaceAssets(val)]));
           return value;
         };
-        const example=replaceAssets(props);
-        const options={...definition.defaults,...example,durationMs:item.previewDurationMs,easing:runtime.themes.modern.animationEasing};
-        if(item.id==='C037'&&example.thresholdText===undefined)options.thresholdText='기준값';
-        if(item.executionId==='timeline')Object.assign(options,{startLabel:'시작',endLabel:'끝'});
-        if(item.id==='C012') Object.assign(options,{from:[.15,.5],to:[.85,.5]});
-        if(item.id==='C029') options.durationMs=Number(options.waitSeconds)*1000+item.previewDurationMs;
-        if(item.id==='C021') Object.assign(options,{x:.5,y:.5,anchor:'center',rotation:0});
-        const instance=runtime.createComponent({id:item.executionId,props:options,theme:{preset:'modern',tokens:{}},viewport:{width:960,height:540}});
+        const instance=runtime.createComponent({id,props:replaceAssets(props),theme:{preset:'modern',tokens:{}},viewport:{width:960,height:540}});
         document.getElementById('host').append(instance.element);
-        const duration=item.id==='C023'?particle.particleLength(options):item.id==='C021'?bubble.speechBubbleLength(options):Number(options.durationMs)+(item.id==='C029'?450:0);
         instance.renderAt(duration*ratio);
         await document.fonts.ready;
         await Promise.all([...instance.element.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
@@ -77,7 +73,7 @@ for(const item of catalog){
         if(surface?.ready) await surface.ready;
         instance.renderAt(duration*ratio);
         return {duration,html:instance.element.outerHTML.length};
-      },{item,ratio,modulePath,assetsPath});
+      },{id:sideItem.executionId,...preview,ratio,modulePath,assetsPath});
       pair.push({state,png:await page.locator('#host').screenshot()});
     }
     frames.push({ratio,equal:pair[0].png.equals(pair[1].png),durationEqual:pair[0].state.duration===pair[1].state.duration});
@@ -86,7 +82,8 @@ for(const item of catalog){
   console.log(item.id+' '+frames.filter(frame=>frame.equal&&frame.durationEqual).length+'/'+frames.length);
 }
 await browser.close();server.close();
-await mkdir(join(publicRoot,'output'),{recursive:true});
-await writeFile(join(publicRoot,'output/gallery-comparison.json'),JSON.stringify({viewport:{width:960,height:540},theme:'modern',checkpoints,results,errors},null,2));
+const report=process.env.COMPARE_OUTPUT || join(publicRoot,'output/gallery-comparison.json');
+await mkdir(dirname(report),{recursive:true});
+await writeFile(report,JSON.stringify({viewport:{width:960,height:540},theme:'modern',checkpoints,results,errors},null,2));
 console.log(JSON.stringify({matched:results.reduce((n,row)=>n+row.frames.filter(f=>f.equal&&f.durationEqual).length,0),total:results.reduce((n,row)=>n+row.frames.length,0),errors}));
 if(errors.length||results.some(row=>row.frames.some(frame=>!frame.equal||!frame.durationEqual)))process.exitCode=1;

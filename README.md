@@ -1,6 +1,8 @@
 # PROOFB Video Kit
 
-Browser based video design kit. The public gallery is the 42 entries in [`src/registry/catalog.json`](src/registry/catalog.json), in display order. [`src/registry/api.json`](src/registry/api.json) provides their input schemas and defaults for agents. Each entry keeps its company gallery ID, name, preview duration and example input. Supporting Cell, Tissue and animation modules remain internal implementation dependencies; their count is not the public component count.
+Browser based video design kit. The public gallery contains the 60 entries in [`src/registry/catalog.json`](src/registry/catalog.json), in display order. [`src/registry/api.json`](src/registry/api.json) provides their input schemas and defaults for agents. Each entry keeps its company gallery ID, name, preview duration and example input. Supporting Cell, Tissue and animation modules remain internal implementation dependencies; their count is not the public component count.
+
+See [AGENTS.md](AGENTS.md) for production guidelines, [component-reference.md](component-reference.md) for executable examples, and [DEVELOPMENT.md](DEVELOPMENT.md) for development guidance.
 
 ## Run
 
@@ -9,7 +11,7 @@ npm ci
 npm start
 ```
 
-Open the printed local URL. `npm test` checks all 42 entries at five timeline positions. `npm run compare:company` compares frames with the company runtime when `COMPANY_FRONTEND_ROOT` points at its `frontend` directory; it is optional for users of this standalone package.
+Open the printed local URL. `npm test` checks all 60 entries at five timeline positions. `npm run compare:company` compares frames with the company runtime when `COMPANY_FRONTEND_ROOT` points at its `frontend` directory; it is optional for users of this standalone package.
 
 Use a gallery entry's `executionId` and `example.props` with `createComponent`:
 

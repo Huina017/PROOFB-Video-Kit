@@ -5539,5 +5539,1775 @@
       "shadow": 18,
       "paperColor": "#F5F5F5"
     }
+  },
+  {
+    "displayNumber": 43,
+    "id": "C051",
+    "name": "Converging Flow",
+    "category": "diagram",
+    "description": "여러 유입이 하나의 결과로 합쳐지는 흐름",
+    "executionId": "C051",
+    "previewDurationMs": 1200,
+    "example": {
+      "props": {
+        "streams": [
+          {
+            "value": 70,
+            "label": "유입 A"
+          },
+          {
+            "value": 45,
+            "label": "유입 B"
+          },
+          {
+            "value": 30,
+            "label": "유입 C"
+          }
+        ]
+      },
+      "id": "C051"
+    },
+    "publicExample": {
+      "props": {
+        "streams": [
+          {
+            "value": 70,
+            "label": "유입 A"
+          },
+          {
+            "value": 45,
+            "label": "유입 B"
+          },
+          {
+            "value": 30,
+            "label": "유입 C"
+          }
+        ]
+      },
+      "id": "C051"
+    },
+    "inputProperties": {
+      "streams": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 32
+            },
+            "value": {
+              "type": "number",
+              "min": 0,
+              "max": 100
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 2,
+        "maxLength": 5
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "streams"
+    ],
+    "defaultValues": {
+      "streams": [
+        {
+          "label": "유입 A",
+          "value": 70
+        },
+        {
+          "label": "유입 B",
+          "value": 45
+        },
+        {
+          "label": "유입 C",
+          "value": 30
+        }
+      ]
+    }
+  },
+  {
+    "displayNumber": 44,
+    "id": "C053",
+    "name": "Cycle Diagram",
+    "category": "diagram",
+    "description": "반복되는 단계와 순환 경로",
+    "executionId": "C053",
+    "previewDurationMs": 1200,
+    "example": {
+      "props": {
+        "phases": [
+          {
+            "label": "수집"
+          },
+          {
+            "label": "처리"
+          },
+          {
+            "label": "활용"
+          }
+        ]
+      },
+      "id": "C053"
+    },
+    "publicExample": {
+      "props": {
+        "phases": [
+          {
+            "label": "수집"
+          },
+          {
+            "label": "처리"
+          },
+          {
+            "label": "활용"
+          }
+        ]
+      },
+      "id": "C053"
+    },
+    "inputProperties": {
+      "phases": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "required": false,
+              "maxLength": 32
+            },
+            "icon": {
+              "type": "string",
+              "required": false
+            },
+            "iconSize": {
+              "type": "number",
+              "min": 8,
+              "max": 112,
+              "defaultValue": 32
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 3,
+        "maxLength": 6
+      },
+      "phaseDesign": {
+        "type": "string",
+        "enum": [
+          "circle",
+          "none"
+        ]
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "phases"
+    ],
+    "defaultValues": {
+      "phases": [
+        {
+          "label": "수집"
+        },
+        {
+          "label": "처리"
+        },
+        {
+          "label": "활용"
+        }
+      ],
+      "phaseDesign": "circle"
+    }
+  },
+  {
+    "displayNumber": 45,
+    "id": "C055",
+    "name": "Layered Cross Section",
+    "category": "diagram",
+    "description": "대상의 층별 구조를 차례로 드러냄",
+    "executionId": "C055",
+    "previewDurationMs": 1200,
+    "example": {
+      "props": {
+        "layers": [
+          {
+            "label": "표면"
+          },
+          {
+            "label": "중간층"
+          },
+          {
+            "label": "기반"
+          }
+        ]
+      },
+      "id": "C055"
+    },
+    "publicExample": {
+      "props": {
+        "layers": [
+          {
+            "label": "표면"
+          },
+          {
+            "label": "중간층"
+          },
+          {
+            "label": "기반"
+          }
+        ]
+      },
+      "id": "C055"
+    },
+    "inputProperties": {
+      "layers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 32
+            },
+            "color": {
+              "type": "string",
+              "required": false
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 2,
+        "maxLength": 6
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "layers"
+    ],
+    "defaultValues": {
+      "layers": [
+        {
+          "label": "표면"
+        },
+        {
+          "label": "중간층"
+        },
+        {
+          "label": "기반"
+        }
+      ]
+    }
+  },
+  {
+    "displayNumber": 46,
+    "id": "C059",
+    "name": "Object Turntable",
+    "category": "scene",
+    "description": "사물의 앞면과 뒷면을 회전해 보여 줌",
+    "executionId": "C059",
+    "previewDurationMs": 1200,
+    "example": {
+      "id": "C059",
+      "props": {
+        "backLabel": "뒷면",
+        "frontLabel": "앞면"
+      }
+    },
+    "publicExample": {
+      "id": "C059",
+      "props": {
+        "backLabel": "뒷면",
+        "frontLabel": "앞면"
+      }
+    },
+    "inputProperties": {
+      "frontLabel": {
+        "type": "string",
+        "required": false
+      },
+      "backLabel": {
+        "type": "string",
+        "required": false
+      },
+      "frontImage": {
+        "type": "string",
+        "required": false
+      },
+      "backImage": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "frontLabel": "앞면",
+      "backLabel": "뒷면",
+      "frontImage": "",
+      "backImage": ""
+    }
+  },
+  {
+    "displayNumber": 47,
+    "id": "C060",
+    "name": "Perspective Path",
+    "category": "scene",
+    "description": "원근 공간에서 경유 지점을 따라 전진함",
+    "executionId": "C060",
+    "previewDurationMs": 1200,
+    "example": {
+      "id": "C060",
+      "props": {
+        "milestones": [
+          {
+            "label": "출발"
+          },
+          {
+            "label": "경유"
+          },
+          {
+            "label": "도착"
+          }
+        ]
+      }
+    },
+    "publicExample": {
+      "id": "C060",
+      "props": {
+        "milestones": [
+          {
+            "label": "출발"
+          },
+          {
+            "label": "경유"
+          },
+          {
+            "label": "도착"
+          }
+        ]
+      }
+    },
+    "inputProperties": {
+      "milestones": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 32
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 2,
+        "maxLength": 5
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "milestones"
+    ],
+    "defaultValues": {
+      "milestones": [
+        {
+          "label": "출발"
+        },
+        {
+          "label": "경유"
+        },
+        {
+          "label": "도착"
+        }
+      ]
+    }
+  },
+  {
+    "displayNumber": 48,
+    "id": "C064",
+    "name": "Opening Book",
+    "category": "scene",
+    "description": "책장을 넘겨 다음 면을 보여 줌",
+    "executionId": "C064",
+    "previewDurationMs": 1200,
+    "example": {
+      "props": {
+        "rightPage": "다음",
+        "leftPage": "처음"
+      },
+      "id": "C064"
+    },
+    "publicExample": {
+      "props": {
+        "rightPage": "다음",
+        "leftPage": "처음"
+      },
+      "id": "C064"
+    },
+    "inputProperties": {
+      "leftPage": {
+        "type": "string",
+        "required": false
+      },
+      "leftPhoto": {
+        "type": "string",
+        "required": false
+      },
+      "rightPage": {
+        "type": "string",
+        "required": false
+      },
+      "rightPhoto": {
+        "type": "string",
+        "required": false
+      },
+      "nextLeftPage": {
+        "type": "string",
+        "required": false
+      },
+      "nextLeftPhoto": {
+        "type": "string",
+        "required": false
+      },
+      "nextRightPage": {
+        "type": "string",
+        "required": false
+      },
+      "nextRightPhoto": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "leftPage": "처음",
+      "leftPhoto": "",
+      "rightPage": "다음",
+      "rightPhoto": "",
+      "nextLeftPage": "",
+      "nextLeftPhoto": "",
+      "nextRightPage": "",
+      "nextRightPhoto": ""
+    }
+  },
+  {
+    "displayNumber": 49,
+    "id": "C066",
+    "name": "Vinyl Playback",
+    "category": "scene",
+    "description": "바늘이 내려오고 음반이 회전합니다.",
+    "executionId": "C066",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C066",
+      "props": {
+        "turns": 2,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C066",
+      "props": {
+        "turns": 2,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "turns": {
+        "type": "number",
+        "min": 0.25,
+        "max": 6
+      },
+      "recordPhoto": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "turns": 2,
+      "recordPhoto": "",
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 50,
+    "id": "C067",
+    "name": "Padlock",
+    "category": "scene",
+    "description": "열쇠 구멍이 돌고 고리가 열리거나 잠깁니다.",
+    "executionId": "C067",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C067",
+      "props": {
+        "action": "unlock",
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C067",
+      "props": {
+        "action": "unlock",
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "unlock",
+          "lock"
+        ]
+      },
+      "lockColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "action": "unlock",
+      "lockColor": "#ffbc49",
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 51,
+    "id": "C068",
+    "name": "Instant Camera",
+    "category": "scene",
+    "description": "플래시가 터지고 사진이 배출되며 현상됩니다.",
+    "executionId": "C068",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C068",
+      "props": {
+        "landscape": "day",
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C068",
+      "props": {
+        "landscape": "day",
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "landscape": {
+        "type": "string",
+        "enum": [
+          "day",
+          "night"
+        ]
+      },
+      "instantPhoto": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "landscape": "day",
+      "instantPhoto": "",
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 52,
+    "id": "C069",
+    "name": "Seedling Growth",
+    "category": "scene",
+    "description": "줄기가 자라는 위치에 맞춰 잎이 펼쳐집니다.",
+    "executionId": "C069",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C069",
+      "props": {
+        "growth": 1,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C069",
+      "props": {
+        "growth": 1,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "growth": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "growth": 1,
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 53,
+    "id": "C070",
+    "name": "Signal Dish",
+    "category": "scene",
+    "description": "접시 안테나에서 전파가 퍼집니다.",
+    "executionId": "C070",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C070",
+      "props": {
+        "pulses": 2,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C070",
+      "props": {
+        "pulses": 2,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "pulses": {
+        "type": "number",
+        "min": 1,
+        "max": 5,
+        "integer": true
+      },
+      "waveColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "pulses": 2,
+      "waveColor": "#ff815c",
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 54,
+    "id": "C073",
+    "name": "Crane Lift",
+    "category": "scene",
+    "description": "크레인이 화물을 들어 올린 뒤 옆으로 운반합니다.",
+    "executionId": "C073",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C073",
+      "props": {
+        "lift": 0.88,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C073",
+      "props": {
+        "lift": 0.88,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "lift": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "lift": 0.88,
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 55,
+    "id": "C074",
+    "name": "Eclipse Passage",
+    "category": "scene",
+    "description": "천체가 광원 앞을 지나가며 가려지는 정도가 바뀝니다.",
+    "executionId": "C074",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C074",
+      "props": {
+        "coverage": 1,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C074",
+      "props": {
+        "coverage": 1,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "coverage": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "coverage": 1,
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 56,
+    "id": "C076",
+    "name": "Gear Mesh",
+    "category": "scene",
+    "description": "두 톱니바퀴가 맞물려 반대 방향과 다른 속도로 회전합니다.",
+    "executionId": "C076",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C076",
+      "props": {
+        "direction": "forward",
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C076",
+      "props": {
+        "direction": "forward",
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "direction": {
+        "type": "string",
+        "enum": [
+          "forward",
+          "reverse"
+        ]
+      },
+      "driverColor": {
+        "type": "string",
+        "required": false
+      },
+      "followerColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "direction": "forward",
+      "driverColor": "#f4f4f4",
+      "followerColor": "#a6a6a6",
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 57,
+    "id": "C089",
+    "name": "Compass Alignment",
+    "category": "scene",
+    "description": "나침반 바늘이 지정한 방향에 정렬됩니다.",
+    "executionId": "C089",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C089",
+      "props": {
+        "heading": 67,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C089",
+      "props": {
+        "heading": 67,
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "heading": {
+        "type": "number",
+        "min": -180,
+        "max": 180
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [],
+    "defaultValues": {
+      "heading": 67,
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 58,
+    "id": "C091",
+    "name": "Route Trace",
+    "category": "scene",
+    "description": "이동 표식이 경유점을 따라 움직이고 지나온 경로가 남습니다.",
+    "executionId": "C091",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C091",
+      "props": {
+        "stops": [
+          {
+            "x": 0.05,
+            "y": 0.75,
+            "label": "출발"
+          },
+          {
+            "x": 0.24,
+            "y": 0.28,
+            "label": "수거"
+          },
+          {
+            "x": 0.51,
+            "y": 0.51,
+            "label": "환승"
+          },
+          {
+            "x": 0.72,
+            "y": 0.22,
+            "label": "분류"
+          },
+          {
+            "x": 0.95,
+            "y": 0.48,
+            "label": "도착"
+          }
+        ],
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C091",
+      "props": {
+        "stops": [
+          {
+            "x": 0.05,
+            "y": 0.75,
+            "label": "출발"
+          },
+          {
+            "x": 0.24,
+            "y": 0.28,
+            "label": "수거"
+          },
+          {
+            "x": 0.51,
+            "y": 0.51,
+            "label": "환승"
+          },
+          {
+            "x": 0.72,
+            "y": 0.22,
+            "label": "분류"
+          },
+          {
+            "x": 0.95,
+            "y": 0.48,
+            "label": "도착"
+          }
+        ],
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "stops": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "required": true
+            },
+            "y": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "required": true
+            },
+            "label": {
+              "type": "string",
+              "required": false,
+              "maxLength": 16
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 2,
+        "maxLength": 12
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "stops"
+    ],
+    "defaultValues": {
+      "stops": [
+        {
+          "x": 0.05,
+          "y": 0.75,
+          "label": "출발"
+        },
+        {
+          "x": 0.24,
+          "y": 0.28,
+          "label": "수거"
+        },
+        {
+          "x": 0.51,
+          "y": 0.51,
+          "label": "환승"
+        },
+        {
+          "x": 0.72,
+          "y": 0.22,
+          "label": "분류"
+        },
+        {
+          "x": 0.95,
+          "y": 0.48,
+          "label": "도착"
+        }
+      ],
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 59,
+    "id": "C092",
+    "name": "Parallel Progress",
+    "category": "scene",
+    "description": "한 시간축에서 여러 작업의 시작, 종료, 겹치는 구간을 함께 보여 줍니다.",
+    "executionId": "C092",
+    "previewDurationMs": 2200,
+    "example": {
+      "id": "C092",
+      "props": {
+        "lanes": [
+          {
+            "label": "자료 수집",
+            "start": 0,
+            "end": 56
+          },
+          {
+            "label": "화면 제작",
+            "start": 18,
+            "end": 85
+          },
+          {
+            "label": "검수",
+            "start": 66,
+            "end": 100
+          }
+        ],
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C092",
+      "props": {
+        "lanes": [
+          {
+            "label": "자료 수집",
+            "start": 0,
+            "end": 56
+          },
+          {
+            "label": "화면 제작",
+            "start": 18,
+            "end": 85
+          },
+          {
+            "label": "검수",
+            "start": 66,
+            "end": 100
+          }
+        ],
+        "durationMs": 2200,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "lanes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "maxLength": 16
+            },
+            "start": {
+              "type": "number",
+              "min": 0,
+              "max": 100,
+              "required": true
+            },
+            "end": {
+              "type": "number",
+              "min": 0,
+              "max": 100,
+              "required": true
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": true,
+        "minLength": 2,
+        "maxLength": 5
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "lanes"
+    ],
+    "defaultValues": {
+      "lanes": [
+        {
+          "label": "자료 수집",
+          "start": 0,
+          "end": 56
+        },
+        {
+          "label": "화면 제작",
+          "start": 18,
+          "end": 85
+        },
+        {
+          "label": "검수",
+          "start": 66,
+          "end": 100
+        }
+      ],
+      "durationMs": 2200,
+      "easing": "linear"
+    }
+  },
+  {
+    "displayNumber": 60,
+    "id": "C094",
+    "name": "Image Match Cut",
+    "category": "transition",
+    "description": "두 이미지의 기준점을 맞춘 뒤 같은 위치에서 컷을 전환합니다.",
+    "executionId": "C094",
+    "previewDurationMs": 2800,
+    "example": {
+      "id": "C094",
+      "props": {
+        "before": {
+          "src": "/assets/watershed-before.svg",
+          "x": 0.335,
+          "y": 0.6,
+          "zoom": 1.65
+        },
+        "after": {
+          "src": "/assets/watershed-after.svg",
+          "x": 0.335,
+          "y": 0.55,
+          "zoom": 1.65
+        },
+        "cutPercent": 50,
+        "durationMs": 2800,
+        "easing": "linear"
+      }
+    },
+    "publicExample": {
+      "id": "C094",
+      "props": {
+        "before": {
+          "src": "/assets/watershed-before.svg",
+          "x": 0.335,
+          "y": 0.6,
+          "zoom": 1.65
+        },
+        "after": {
+          "src": "/assets/watershed-after.svg",
+          "x": 0.335,
+          "y": 0.55,
+          "zoom": 1.65
+        },
+        "cutPercent": 50,
+        "durationMs": 2800,
+        "easing": "linear"
+      }
+    },
+    "inputProperties": {
+      "before": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "required": true
+          },
+          "x": {
+            "type": "number",
+            "min": 0.2,
+            "max": 0.8,
+            "required": true
+          },
+          "y": {
+            "type": "number",
+            "min": 0.2,
+            "max": 0.8,
+            "required": true
+          },
+          "zoom": {
+            "type": "number",
+            "min": 1,
+            "max": 4,
+            "required": true
+          }
+        },
+        "required": true,
+        "additionalProperties": false
+      },
+      "after": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "required": true
+          },
+          "x": {
+            "type": "number",
+            "min": 0.2,
+            "max": 0.8,
+            "required": true
+          },
+          "y": {
+            "type": "number",
+            "min": 0.2,
+            "max": 0.8,
+            "required": true
+          },
+          "zoom": {
+            "type": "number",
+            "min": 1,
+            "max": 4,
+            "required": true
+          }
+        },
+        "required": true,
+        "additionalProperties": false
+      },
+      "cutPercent": {
+        "type": "number",
+        "min": 25,
+        "max": 75
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "before",
+      "after"
+    ],
+    "defaultValues": {
+      "before": {
+        "src": "/assets/watershed-before.svg",
+        "x": 0.335,
+        "y": 0.6,
+        "zoom": 1.65
+      },
+      "after": {
+        "src": "/assets/watershed-after.svg",
+        "x": 0.335,
+        "y": 0.55,
+        "zoom": 1.65
+      },
+      "cutPercent": 50,
+      "durationMs": 2800,
+      "easing": "linear"
+    }
   }
 ]
