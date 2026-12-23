@@ -5553,15 +5553,18 @@
         "streams": [
           {
             "value": 70,
-            "label": "유입 A"
+            "label": "유입 A",
+            "color": "#3678c8"
           },
           {
             "value": 45,
-            "label": "유입 B"
+            "label": "유입 B",
+            "color": "#e17845"
           },
           {
             "value": 30,
-            "label": "유입 C"
+            "label": "유입 C",
+            "color": "#359878"
           }
         ]
       },
@@ -5572,15 +5575,18 @@
         "streams": [
           {
             "value": 70,
-            "label": "유입 A"
+            "label": "유입 A",
+            "color": "#3678c8"
           },
           {
             "value": 45,
-            "label": "유입 B"
+            "label": "유입 B",
+            "color": "#e17845"
           },
           {
             "value": 30,
-            "label": "유입 C"
+            "label": "유입 C",
+            "color": "#359878"
           }
         ]
       },
@@ -5601,6 +5607,10 @@
               "type": "number",
               "min": 0,
               "max": 100
+            },
+            "color": {
+              "type": "string",
+              "required": false
             }
           },
           "required": false,
@@ -5849,6 +5859,13 @@
         "minLength": 2,
         "maxLength": 6
       },
+      "stackDirection": {
+        "type": "string",
+        "enum": [
+          "top-down",
+          "bottom-up"
+        ]
+      },
       "durationMs": {
         "type": "number",
         "min": 0
@@ -5894,7 +5911,8 @@
         {
           "label": "기반"
         }
-      ]
+      ],
+      "stackDirection": "top-down"
     }
   },
   {
@@ -5936,6 +5954,29 @@
         "type": "string",
         "required": false
       },
+      "width": {
+        "type": "number",
+        "min": 120,
+        "max": 880
+      },
+      "height": {
+        "type": "number",
+        "min": 120,
+        "max": 500
+      },
+      "shape": {
+        "type": "string",
+        "enum": [
+          "rectangle",
+          "circle",
+          "star"
+        ]
+      },
+      "radius": {
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
       "durationMs": {
         "type": "number",
         "min": 0
@@ -5972,118 +6013,15 @@
       "frontLabel": "앞면",
       "backLabel": "뒷면",
       "frontImage": "",
-      "backImage": ""
+      "backImage": "",
+      "width": 400,
+      "height": 300,
+      "shape": "rectangle",
+      "radius": 30
     }
   },
   {
     "displayNumber": 47,
-    "id": "C060",
-    "name": "Perspective Path",
-    "category": "scene",
-    "description": "원근 공간에서 경유 지점을 따라 전진함",
-    "executionId": "C060",
-    "previewDurationMs": 1200,
-    "example": {
-      "id": "C060",
-      "props": {
-        "milestones": [
-          {
-            "label": "출발"
-          },
-          {
-            "label": "경유"
-          },
-          {
-            "label": "도착"
-          }
-        ]
-      }
-    },
-    "publicExample": {
-      "id": "C060",
-      "props": {
-        "milestones": [
-          {
-            "label": "출발"
-          },
-          {
-            "label": "경유"
-          },
-          {
-            "label": "도착"
-          }
-        ]
-      }
-    },
-    "inputProperties": {
-      "milestones": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "label": {
-              "type": "string",
-              "required": true,
-              "maxLength": 32
-            }
-          },
-          "required": false,
-          "additionalProperties": false
-        },
-        "required": true,
-        "minLength": 2,
-        "maxLength": 5
-      },
-      "durationMs": {
-        "type": "number",
-        "min": 0
-      },
-      "delayMs": {
-        "type": "number",
-        "min": 0
-      },
-      "holdDurationMs": {
-        "type": "number",
-        "min": 0
-      },
-      "repeat": {
-        "type": "number",
-        "min": 0,
-        "integer": true
-      },
-      "speed": {
-        "type": "number",
-        "min": 0.01
-      },
-      "easing": {
-        "type": "string",
-        "enum": [
-          "linear",
-          "easeIn",
-          "easeOut",
-          "easeInOut"
-        ]
-      }
-    },
-    "requiredProperties": [
-      "milestones"
-    ],
-    "defaultValues": {
-      "milestones": [
-        {
-          "label": "출발"
-        },
-        {
-          "label": "경유"
-        },
-        {
-          "label": "도착"
-        }
-      ]
-    }
-  },
-  {
-    "displayNumber": 48,
     "id": "C064",
     "name": "Opening Book",
     "category": "scene",
@@ -6137,6 +6075,142 @@
         "type": "string",
         "required": false
       },
+      "frontHtml": {
+        "type": "string",
+        "required": false,
+        "maxLength": 12000
+      },
+      "backHtml": {
+        "type": "string",
+        "required": false,
+        "maxLength": 12000
+      },
+      "width": {
+        "type": "number",
+        "min": 80,
+        "max": 1920
+      },
+      "height": {
+        "type": "number",
+        "min": 80,
+        "max": 1920
+      },
+      "appearance": {
+        "type": "string",
+        "enum": [
+          "book",
+          "plain"
+        ]
+      },
+      "radius": {
+        "type": "number",
+        "min": 0,
+        "max": 240
+      },
+      "backgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "backgroundOpacity": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "borderColor": {
+        "type": "string",
+        "required": false
+      },
+      "borderWidth": {
+        "type": "number",
+        "min": 0,
+        "max": 32
+      },
+      "shadow": {
+        "type": "number",
+        "min": 0,
+        "max": 80
+      },
+      "turnDirection": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "turnOrigin": {
+        "type": "string",
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "progress": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "children": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "required": true
+            },
+            "props": {
+              "type": "object"
+            },
+            "theme": {
+              "type": "object"
+            },
+            "face": {
+              "type": "string",
+              "enum": [
+                "front",
+                "back",
+                "under"
+              ]
+            },
+            "x": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "required": true
+            },
+            "y": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "required": true
+            },
+            "width": {
+              "type": "number",
+              "min": 0.01,
+              "max": 1,
+              "required": true
+            },
+            "height": {
+              "type": "number",
+              "min": 0.01,
+              "max": 1,
+              "required": true
+            },
+            "startMs": {
+              "type": "number",
+              "min": 0
+            },
+            "endMs": {
+              "type": "number",
+              "min": 0
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": false,
+        "maxLength": 32
+      },
       "durationMs": {
         "type": "number",
         "min": 0
@@ -6177,11 +6251,25 @@
       "nextLeftPage": "",
       "nextLeftPhoto": "",
       "nextRightPage": "",
-      "nextRightPhoto": ""
+      "nextRightPhoto": "",
+      "frontHtml": "",
+      "backHtml": "",
+      "width": 1920,
+      "height": 1080,
+      "appearance": "book",
+      "radius": 14,
+      "backgroundColor": "#f4f0e8",
+      "backgroundOpacity": 1,
+      "borderColor": "#252525",
+      "borderWidth": 1,
+      "shadow": 22,
+      "turnDirection": "right",
+      "turnOrigin": "left",
+      "children": []
     }
   },
   {
-    "displayNumber": 49,
+    "displayNumber": 48,
     "id": "C066",
     "name": "Vinyl Playback",
     "category": "scene",
@@ -6254,7 +6342,7 @@
     }
   },
   {
-    "displayNumber": 50,
+    "displayNumber": 49,
     "id": "C067",
     "name": "Padlock",
     "category": "scene",
@@ -6329,7 +6417,7 @@
     }
   },
   {
-    "displayNumber": 51,
+    "displayNumber": 50,
     "id": "C068",
     "name": "Instant Camera",
     "category": "scene",
@@ -6404,7 +6492,7 @@
     }
   },
   {
-    "displayNumber": 52,
+    "displayNumber": 51,
     "id": "C069",
     "name": "Seedling Growth",
     "category": "scene",
@@ -6472,7 +6560,7 @@
     }
   },
   {
-    "displayNumber": 53,
+    "displayNumber": 52,
     "id": "C070",
     "name": "Signal Dish",
     "category": "scene",
@@ -6546,7 +6634,7 @@
     }
   },
   {
-    "displayNumber": 54,
+    "displayNumber": 53,
     "id": "C073",
     "name": "Crane Lift",
     "category": "scene",
@@ -6614,7 +6702,7 @@
     }
   },
   {
-    "displayNumber": 55,
+    "displayNumber": 54,
     "id": "C074",
     "name": "Eclipse Passage",
     "category": "scene",
@@ -6682,7 +6770,7 @@
     }
   },
   {
-    "displayNumber": 56,
+    "displayNumber": 55,
     "id": "C076",
     "name": "Gear Mesh",
     "category": "scene",
@@ -6762,7 +6850,7 @@
     }
   },
   {
-    "displayNumber": 57,
+    "displayNumber": 56,
     "id": "C089",
     "name": "Compass Alignment",
     "category": "scene",
@@ -6830,7 +6918,7 @@
     }
   },
   {
-    "displayNumber": 58,
+    "displayNumber": 57,
     "id": "C091",
     "name": "Route Trace",
     "category": "scene",
@@ -6936,6 +7024,10 @@
         "minLength": 2,
         "maxLength": 12
       },
+      "routeColor": {
+        "type": "string",
+        "required": false
+      },
       "durationMs": {
         "type": "number",
         "min": 0
@@ -6998,12 +7090,13 @@
           "label": "도착"
         }
       ],
+      "routeColor": "#70e5ca",
       "durationMs": 2200,
       "easing": "linear"
     }
   },
   {
-    "displayNumber": 59,
+    "displayNumber": 58,
     "id": "C092",
     "name": "Parallel Progress",
     "category": "scene",
@@ -7146,7 +7239,7 @@
     }
   },
   {
-    "displayNumber": 60,
+    "displayNumber": 59,
     "id": "C094",
     "name": "Image Match Cut",
     "category": "transition",
@@ -7311,7 +7404,7 @@
     }
   },
   {
-    "displayNumber": 61,
+    "displayNumber": 60,
     "id": "C095",
     "name": "Smartphone Frame",
     "category": "scene",
@@ -7616,7 +7709,7 @@
     }
   },
   {
-    "displayNumber": 62,
+    "displayNumber": 61,
     "id": "C096",
     "name": "Monitor Frame",
     "category": "scene",
@@ -7920,7 +8013,7 @@
     }
   },
   {
-    "displayNumber": 63,
+    "displayNumber": 62,
     "id": "C098",
     "name": "Browser Window",
     "category": "scene",
@@ -8263,7 +8356,7 @@
     }
   },
   {
-    "displayNumber": 64,
+    "displayNumber": 63,
     "id": "C099",
     "name": "Mouse Cursor",
     "category": "scene",
@@ -8559,6 +8652,160 @@
       "outlineColor": "#171717",
       "durationMs": 2600,
       "easing": "easeInOut"
+    }
+  },
+  {
+    "displayNumber": 64,
+    "id": "C100",
+    "name": "Timed Subtitle",
+    "category": "cell",
+    "description": "고정 프레임 자막 영역에서 최대 두 줄씩 표시하고 키워드를 강조합니다.",
+    "executionId": "subtitle",
+    "previewDurationMs": 3000,
+    "example": {
+      "id": "subtitle",
+      "props": {
+        "text": "짧은 문장으로 시작해 핵심 내용을 두 줄 안에서 읽기 쉽게 전달합니다.",
+        "keywords": [
+          {
+            "text": "핵심 내용",
+            "color": "#ffd166"
+          }
+        ],
+        "startMs": 0,
+        "endMs": 3000
+      }
+    },
+    "publicExample": {
+      "id": "subtitle",
+      "props": {
+        "text": "짧은 문장으로 시작해 핵심 내용을 두 줄 안에서 읽기 쉽게 전달합니다.",
+        "keywords": [
+          {
+            "text": "핵심 내용",
+            "color": "#ffd166"
+          }
+        ],
+        "startMs": 0,
+        "endMs": 3000
+      }
+    },
+    "inputProperties": {
+      "text": {
+        "type": "string",
+        "required": true,
+        "maxLength": 2000
+      },
+      "keywords": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "required": true,
+              "maxLength": 80
+            },
+            "color": {
+              "type": "string",
+              "required": false
+            }
+          },
+          "required": false,
+          "additionalProperties": false
+        },
+        "required": false,
+        "maxLength": 32
+      },
+      "startMs": {
+        "type": "number",
+        "min": 0
+      },
+      "endMs": {
+        "type": "number",
+        "min": 0
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "long",
+          "short"
+        ]
+      },
+      "fontSize": {
+        "type": "number",
+        "min": 20,
+        "max": 96
+      },
+      "maxWidth": {
+        "type": "number",
+        "min": 0.4,
+        "max": 0.94
+      },
+      "backgroundColor": {
+        "type": "string",
+        "required": false
+      },
+      "backgroundOpacity": {
+        "type": "number",
+        "min": 0,
+        "max": 1
+      },
+      "textColor": {
+        "type": "string",
+        "required": false
+      },
+      "highlightColor": {
+        "type": "string",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "delayMs": {
+        "type": "number",
+        "min": 0
+      },
+      "holdDurationMs": {
+        "type": "number",
+        "min": 0
+      },
+      "repeat": {
+        "type": "number",
+        "min": 0,
+        "integer": true
+      },
+      "speed": {
+        "type": "number",
+        "min": 0.01
+      },
+      "easing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "easeIn",
+          "easeOut",
+          "easeInOut"
+        ]
+      }
+    },
+    "requiredProperties": [
+      "text"
+    ],
+    "defaultValues": {
+      "text": "자막을 입력하세요",
+      "keywords": [],
+      "startMs": 0,
+      "endMs": 3000,
+      "format": "long",
+      "fontSize": 48,
+      "maxWidth": 0.82,
+      "backgroundColor": "#101114",
+      "backgroundOpacity": 0.78,
+      "textColor": "#fff",
+      "highlightColor": "#ffd166",
+      "durationMs": 3000
     }
   }
 ]

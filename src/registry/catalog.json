@@ -984,15 +984,18 @@
         "streams": [
           {
             "value": 70,
-            "label": "유입 A"
+            "label": "유입 A",
+            "color": "#3678c8"
           },
           {
             "value": 45,
-            "label": "유입 B"
+            "label": "유입 B",
+            "color": "#e17845"
           },
           {
             "value": 30,
-            "label": "유입 C"
+            "label": "유입 C",
+            "color": "#359878"
           }
         ]
       },
@@ -1059,30 +1062,6 @@
       "props": {
         "backLabel": "뒷면",
         "frontLabel": "앞면"
-      }
-    }
-  },
-  {
-    "id": "C060",
-    "name": "Perspective Path",
-    "category": "scene",
-    "executionId": "C060",
-    "description": "원근 공간에서 경유 지점을 따라 전진함",
-    "previewDurationMs": 1200,
-    "example": {
-      "id": "C060",
-      "props": {
-        "milestones": [
-          {
-            "label": "출발"
-          },
-          {
-            "label": "경유"
-          },
-          {
-            "label": "도착"
-          }
-        ]
       }
     }
   },
@@ -1426,6 +1405,23 @@
           "holdMs": 500,
           "action": "doubleClick"
         }
+      }
+    }
+  },
+  {
+    "id": "C100",
+    "name": "Timed Subtitle",
+    "description": "고정 프레임 자막 영역에서 최대 두 줄씩 표시하고 키워드를 강조합니다.",
+    "category": "cell",
+    "executionId": "subtitle",
+    "previewDurationMs": 3000,
+    "example": {
+      "id": "subtitle",
+      "props": {
+        "text": "짧은 문장으로 시작해 핵심 내용을 두 줄 안에서 읽기 쉽게 전달합니다.",
+        "keywords": [{"text":"핵심 내용","color":"#ffd166"}],
+        "startMs": 0,
+        "endMs": 3000
       }
     }
   }

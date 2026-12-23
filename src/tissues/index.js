@@ -215,7 +215,9 @@ export const tissues = {
   mapMarker:{schema:{src:string(true),alt:string(),point:anchor,text:string(true),icon:string(),...timing},
     defaults:{point:[.4,.63],alt:'',icon:''},build(p) {
     const element=html('section','vdk-stage');
-    element.append(picture(p.src,p.alt,'fill'));
+    const mapImage=picture(p.src,p.alt,'fill');
+    (mapImage.matches?.('img')?mapImage:mapImage.querySelector('img')).style.objectFit='contain';
+    element.append(mapImage);
     const mark=place(html('span','vdk-map-marker'),p.point);
     const label=cells.label.build({text:p.text}).element;
     if(p.icon) label.prepend(cells.icon.build({text:p.icon}).element);
@@ -255,11 +257,14 @@ export const tissues = {
       shape:choice('circle','square'),size:number(10,60),connectorColor:string(),connectorWidth:number(1,20),connector:{type:'boolean'},...timing},
     defaults:{point:[.4,.42],position:[.7,.64],scale:2.8,shape:'circle',size:36,connector:true,connectorColor:color,connectorWidth:5},build(p) {
     const element=html('section','vdk-stage');
-    element.append(picture(p.src,'','fill'));
+    const baseImage=picture(p.src,'','fill');
+    (baseImage.matches?.('img')?baseImage:baseImage.querySelector('img')).style.objectFit='contain';
+    element.append(baseImage);
     const lens=place(html('div','vdk-lens'),p.position);
     lens.style.width=p.size+'%';
     lens.style.borderRadius=p.shape==='circle'?'50%':'var(--vdk-border-radius)';
     const zoom=picture(p.src,'','fill');
+    (zoom.matches?.('img')?zoom:zoom.querySelector('img')).style.objectFit='contain';
     element.style.containerType='size';
     const width=p.scale*100;
     Object.assign(zoom.style,{position:'absolute',width:width+'cqw',height:width+'cqh',

@@ -1,6 +1,6 @@
 import {html} from '../core/dom.js';
 import {invalid} from '../core/instance.js';
-import {string,choice,arrayOf,object,timing} from '../core/schema.js';
+import {string,number,choice,arrayOf,object,timing} from '../core/schema.js';
 
 const ns='http://www.w3.org/2000/svg';
 const S=(tag,attrs={},text)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;};
@@ -20,19 +20,24 @@ const C058={schema:{condition:choice('rain','snow','sun'),...timing},defaults:{c
   return {element,render:(_,t)=>drops.forEach((e,i)=>{const q=ease(t*2-i*.055);e.style.opacity=p.condition==='sun'?'0':String(q);e.style.transform=`translateY(${(1-q)*-65}px)`;})};
 }};
 const C059={
-  schema:{frontLabel:string(),backLabel:string(),frontImage:string(),backImage:string(),...timing},
-  defaults:{frontLabel:'앞면',backLabel:'뒷면',frontImage:'',backImage:''},
+  schema:{frontLabel:string(),backLabel:string(),frontImage:string(),backImage:string(),width:number(120,880),height:number(120,500),shape:choice('rectangle','circle','star'),radius:number(0,100),...timing},
+  defaults:{frontLabel:'앞면',backLabel:'뒷면',frontImage:'',backImage:'',width:400,height:300,shape:'rectangle',radius:30},
   build(p,_theme,{scope}){
     const {element,art}=stage('C059');
     const panel=S('g');
-    const bounds={x:280,y:120,width:400,height:300};
-    const outline={...bounds,rx:30};
+    const bounds={x:(960-p.width)/2,y:(540-p.height)/2,width:p.width,height:p.height};
+    const circleRadius=Math.min(p.width,p.height)/2;
+    const starPath=()=>Array.from({length:10},(_,i)=>{
+      const radius=(i%2?0.43:1),angle=-Math.PI/2+i*Math.PI/5;
+      return `${i?'L':'M'} ${480+Math.cos(angle)*p.width/2*radius} ${270+Math.sin(angle)*p.height/2*radius}`;
+    }).join(' ')+' Z';
+    const shapeNode=(fill='#fff')=>p.shape==='circle'?S('circle',{cx:480,cy:270,r:circleRadius,fill}):p.shape==='star'?S('path',{d:starPath(),fill}):S('rect',{...bounds,rx:p.radius,fill});
     const cropId='turntable-photo';
     panel.style.transformOrigin='480px 270px';
-    panel.append(S('rect',{...outline,fill:accent}));
+    panel.append(shapeNode(accent));
     if(p.frontImage || p.backImage){
       const clip=S('clipPath',{id:scope.idFor(cropId)});
-      clip.append(S('rect',outline));
+      clip.append(shapeNode());
       const defs=S('defs');
       defs.append(clip);
       art.append(defs);
@@ -45,7 +50,7 @@ const C059={
       if(title.trim()){
         const contrast=photo?{fill:'#fff',stroke:'#111','stroke-width':3,'stroke-linejoin':'round','paint-order':'stroke'}
           : {fill:'var(--vdk-background)'};
-        content.append(S('text',{x:480,y:photo?387:270,...contrast,
+        content.append(S('text',{x:480,y:photo?bounds.y+bounds.height*.82:270,...contrast,
           'font-size':photo?28:44,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle'},title));
       }
       panel.append(content);
@@ -63,8 +68,4 @@ const C059={
     }};
   }
 };
-const C060={schema:{milestones:arrayOf(part,{required:true,minLength:2,maxLength:5}),...timing},defaults:{milestones:[{label:'출발'},{label:'경유'},{label:'도착'}]},build(p){
-  const {element,art}=stage('C060');art.append(S('path',{d:'M 290 540 L 445 120 H 515 L 670 540 Z',fill:secondary,opacity:.4}));const markers=p.milestones.map((entry,i)=>{const y=400-i*110,g=S('g');g.append(S('circle',{cx:480,cy:y,r:19,fill:accent}));text(g,610,y,entry.label,23);art.append(g);return g;});
-  return {element,render:(_,t)=>markers.forEach((g,i)=>{const q=ease(t*p.milestones.length-i);g.style.opacity=String(q);g.style.transform=`translateY(${(1-q)*45}px)`;})};
-}};
-export const expansionTwo={C056,C058,C059,C060};
+export const expansionTwo={C056,C058,C059};

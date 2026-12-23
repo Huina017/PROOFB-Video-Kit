@@ -4,6 +4,7 @@ import {highlighter} from './highlighter.js';
 import {html,svg,picture} from '../core/dom.js';
 import {effects,segmentText} from '../animations/index.js';
 import {string,number,choice,anchor,direction,timing,color,accent} from '../core/schema.js';
+import {subtitle} from './subtitle.js';
 
 const iconPaths={star:'M12 2l3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z',lightning:'M13 1L4 14h7l-1 9 10-14h-7z',alert:'M12 3v12m0 4v2',cross:'M5 5l14 14M19 5L5 19',sleep:'M3 5h12L3 19h12m3-7h4l-4 5h4',wave:'M2 12q5-8 10 0t10 0',circle:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',diamond:'M12 2l10 10-10 10L2 12z',triangle:'M12 3l10 18H2z',square:'M4 4h16v16H4z',check:'M4 12l5 5L20 6',arrow:'M3 12h17m-6-6 6 6-6 6'};
 export function iconShape(name,color='currentColor') {
@@ -38,6 +39,7 @@ function textView(p,tag='span',className='') {
 
 export const cells = {
   highlighter,
+  subtitle,
   text:{schema:{text:string(true),color:string()},defaults:{},build:p=>textView(p)},
   image:{schema:{src:string(true),alt:string(),fit:choice('contain','cover','fill')},defaults:{alt:'',fit:'cover'},
     build:p=>({element:picture(p.src,p.alt,p.fit)})},

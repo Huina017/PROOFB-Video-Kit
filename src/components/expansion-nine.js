@@ -31,13 +31,13 @@ const stops={...arrayOf(stop,{required:true,minLength:2,maxLength:12}),check(poi
   });
 }};
 
-const C091=scene({stops},{stops:[
+const C091=scene({stops,routeColor:string()},{stops:[
   {x:.05,y:.75,label:'출발'},
   {x:.24,y:.28,label:'수거'},
   {x:.51,y:.51,label:'환승'},
   {x:.72,y:.22,label:'분류'},
   {x:.95,y:.48,label:'도착'}
-]},(p,{group,line,circle})=>{
+],routeColor},(p,{group,line,circle})=>{
   const points=p.stops.map(({x,y,label})=>({x:98+x*764,y:100+y*340,label}));
   const distance=[0];
   for(let i=1;i<points.length;i++){
@@ -48,7 +48,8 @@ const C091=scene({stops},{stops:[
   const d='M'+points.map(({x,y})=>x+' '+y).join(' L');
   const guide=line(d,muted,5);
   guide.setAttribute('stroke-dasharray','5 11');
-  const traveled=line(d,routeColor,8);
+  const color=p.routeColor||routeColor;
+  const traveled=line(d,color,8);
   traveled.setAttribute('stroke-dasharray',total+' '+total);
   const marks=points.map(({x,y,label:caption})=>{
     const g=group();
@@ -58,9 +59,9 @@ const C091=scene({stops},{stops:[
     return pin;
   });
   const traveler=group();
-  const ring=circle(0,0,23,routeColor,traveler);
+  const ring=circle(0,0,23,color,traveler);
   ring.setAttribute('opacity','.24');
-  circle(0,0,12,routeColor,traveler);
+  circle(0,0,12,color,traveler);
   circle(0,0,5,bg,traveler);
   return t=>{
     const length=t*total;

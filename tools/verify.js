@@ -6,7 +6,7 @@ import {serve} from './serve.js';
 const catalog=JSON.parse(await readFile(new URL('../src/registry/catalog.json',import.meta.url)));
 if(catalog.length!==64||new Set(catalog.map(item=>item.id)).size!==64) throw Error('Expected 64 distinct gallery components');
 const server=await serve();
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH??'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'});
 const page=await browser.newPage({viewport:{width:1200,height:800}});
 const errors=[];
 page.on('pageerror',error=>errors.push(error.message));
@@ -75,6 +75,32 @@ const focused=await page.evaluate(async catalog=>{
     const expected=bar.getBoundingClientRect().left+bar.getBoundingClientRect().width*ratio;
     check('C037',Math.abs(line.getBoundingClientRect().left-expected)<2&&parseFloat(getComputedStyle(line,'::before').borderLeftWidth)>=3);
   }x.view.destroy();
+  x=get('C051');{
+    const strokes=[...x.view.element.querySelectorAll('svg path')].map(path=>path.getAttribute('stroke'));
+    check('C051',[...new Set(strokes)].length===3&&strokes.includes('#3678c8')&&strokes.includes('#e17845')&&strokes.includes('#359878'));
+  }x.view.destroy();
+  {
+    const view=createComponent({id:'C055',props:{layers:[{label:'하단'},{label:'중간'},{label:'상단'}],stackDirection:'bottom-up'},viewport:{width:1920,height:1080}});
+    const rects=[...view.element.querySelectorAll('svg rect')];
+    view.renderAt(0);const hidden=rects.every(rect=>rect.parentElement.style.opacity==='0');const startMotion=view.element.querySelector('svg g').style.transform;
+    view.renderAt(1200);const positions=rects.map(rect=>Number(rect.getAttribute('y')));
+    check('C055',hidden&&positions[0]>positions[1]&&positions[1]>positions[2]&&startMotion.includes('22px'));
+    view.destroy();
+  }
+  {
+    const item=catalog.find(row=>row.id==='C059');
+    const view=createComponent({id:'C059',props:{...item.example.props,width:520,height:240,shape:'star'},viewport:{width:1920,height:1080}});
+    const face=view.element.querySelector('svg g > path');
+    check('C059',face?.getAttribute('d')?.endsWith('Z')&&face.getAttribute('d').includes('727.')&&face.getAttribute('d').includes('232.'));
+    view.destroy();
+  }
+  {
+    const item=catalog.find(row=>row.id==='C091');
+    const view=createComponent({id:'C091',props:{...item.example.props,routeColor:'#a135df'},viewport:{width:1920,height:1080}});
+    const paths=[...view.element.querySelectorAll('svg path')];
+    check('C091',paths.some(path=>path.getAttribute('stroke')==='#a135df'));
+    view.destroy();
+  }
   return results;
 },catalog);
 await browser.close();server.close();

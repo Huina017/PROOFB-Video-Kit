@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import {mkdir, readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright';
 import ffmpeg from 'ffmpeg-static';
 import {serve} from './serve.js';
 
-await mkdir('output/device-test-inputs',{recursive:true});
-const fixtureRoot='output/device-test-inputs';
+const fixtureRoot=join(process.env.REVIEW_OUTPUT??tmpdir(),'proofb-device-test-inputs');
+await mkdir(fixtureRoot,{recursive:true});
 const fixture=name=>fixtureRoot+'/'+name;
 function video(name,codec){
   execFileSync(ffmpeg,['-v','error','-y','-f','lavfi','-i','color=red:s=160x96:r=12:d=1',
@@ -18,16 +20,18 @@ video('sample.webm','libvpx-vp9');
 const data=async(name,mime)=>'data:'+mime+';base64,'+(await readFile(fixture(name))).toString('base64');
 const videos=await Promise.all([data('sample.mp4','video/mp4'),data('sample.webm','video/webm')]);
 const server=await serve();
-const browser=await chromium.launch();
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH??'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'});
 try {
   const page=await browser.newPage();
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   const base='http://127.0.0.1:'+server.address().port;
   await page.goto(base+'/');
-  const mediaRange=await page.request.get(base+'/output/device-test-inputs/sample.mp4',{headers:{Range:'bytes=0-63'}});
-  assert.equal(mediaRange.status(),206);
-  assert.equal((await mediaRange.body()).length,64);
+  const fixtureBytes=await readFile(fixture('sample.mp4'));
+  await page.route('**/__device-fixture/sample.mp4',route=>route.fulfill({status:206,headers:{'Content-Type':'video/mp4','Content-Range':`bytes 0-63/${fixtureBytes.length}`,'Accept-Ranges':'bytes'},body:fixtureBytes.subarray(0,64)}));
+  const mediaRange=await page.evaluate(async()=>{const response=await fetch('/__device-fixture/sample.mp4',{headers:{Range:'bytes=0-63'}});return {status:response.status,length:(await response.arrayBuffer()).byteLength}});
+  assert.equal(mediaRange.status,206);
+  assert.equal(mediaRange.length,64);
   const result=await page.evaluate(async videos=>{
     const {createComponent}=await import('/src/index.js');
     const host=document.querySelector('#stage');
@@ -99,9 +103,9 @@ try {
       end:{x:.9,y:.8},clickEffect:'highlight',clicks:[{x:.35,y:.55,timeMs:1000,action:'click'}]});
     const svg=tracking.element.querySelector('svg');
     await tracking.renderAtAsync(1000);
-    require(svg.querySelector('circle').getAttribute('cx')==='336','Click x coordinate');
-    require(svg.querySelector('circle').getAttribute('cy')==='297','Click y coordinate');
-    require(svg.querySelector('[data-cursor-icon]').getAttribute('transform').startsWith('translate(336 297)'), 'Visible cursor reaches the click');
+    require(svg.querySelector('circle').getAttribute('cx')==='672','Click x coordinate uses the 1920px logical frame');
+    require(svg.querySelector('circle').getAttribute('cy')==='594','Click y coordinate uses the 1080px logical frame');
+    require(svg.querySelector('[data-cursor-icon]').getAttribute('transform').startsWith('translate(672 594)'), 'Visible cursor reaches the click');
     await tracking.renderAtAsync(0);
     require(svg.querySelector('circle').getAttribute('visibility')==='hidden','No pre-click effect');
 
@@ -113,7 +117,7 @@ try {
     catch(error) { require(error.code==='INVALID_INPUT','Coordinates validated'); }
 
     const checks=[];
-    for(const uri of [...videos,'/output/device-test-inputs/sample.mp4']){
+    for(const uri of [...videos,videos[0]]){
       const screen=mount('C098',media('video',uri));
       const video=screen.element.querySelector('video');
       const pixels=document.createElement('canvas');

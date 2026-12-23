@@ -16,6 +16,7 @@ import {mouseCursor} from './components/mouse-cursor.js';
 import {expansionOne} from './components/expansion-one.js';
 import {expansionTwo} from './components/expansion-two.js';
 import {expansionThree} from './components/expansion-three.js';
+import {applyFrameLayout,videoFrames} from './core/frame.js';
 export {effects,progress,segmentText,sampleKeyframes,sequenceAt} from './animations/index.js';
 export {motionPathAt,maskClipPath} from './core/geometry.js';
 export {createSeededRandom,randomAt} from './core/random.js';
@@ -24,6 +25,7 @@ export {parseColor,interpolateColor,interpolateFilter} from './core/color.js';
 export {normalizeRange,thresholdIndex} from './core/range.js';
 export {createIdScope} from './core/identity.js';
 export {themes} from './themes/index.js';
+export {videoFrames,frameAreas,fitFrame,anchorRect,groupBounds,centerGroup,applyFrameLayout,inspectFrame} from './core/frame.js';
 
 export const definitions = Object.assign(Object.create(null),cells,tissues,transitions,specials,effectPreviews,vol2,expansionOne,expansionTwo,expansionThree,expansionFour,expansionFive,expansionSix,expansionEight,expansionNine,{C094},deviceFrames,{C099:mouseCursor});
 for(const [id,definition] of Object.entries(definitions)) {
@@ -46,19 +48,35 @@ function checkComposition(children,path='children',depth=0,parents=new Set(),cou
   parents.delete(children);
 }
 
-export function createComponent({id,...input}={}) {
+export function createComponent({id,frame,...input}={}) {
   const definition=definitions[id];
   if (!definition) throw invalid('id','Unknown component ID');
-  const composition=Object.hasOwn(deviceFrames,id)?{
+  const composition=Object.hasOwn(deviceFrames,id)||id==='C064'?{
     validate:checkComposition,
     spawnChild(child,viewport,index){
       try{
-        return createComponent({id:child.id,props:child.props,theme:child.theme,viewport,assetRoot:input.assetRoot});
+        return createComponent({id:child.id,props:child.props,theme:child.theme,viewport,frame:{inheritViewport:true},assetRoot:input.assetRoot});
       }catch(error){
         if(error.code==='INVALID_INPUT')error.propertyPath='children['+index+'].props.'+error.propertyPath;
         throw error;
       }
     }
   }:undefined;
-  return createInstance({...definition,id},input,composition);
+  const frameOptions=typeof frame==='string'?{format:frame}:frame;
+  const inheritViewport=Boolean(frameOptions?.inheritViewport);
+  const requested=input.viewport;
+  const format=frameOptions?.format??(requested?.height>requested?.width?'short':'long');
+  if(!videoFrames[format])throw invalid('frame.format','Expected long or short');
+  const viewport=inheritViewport?requested:videoFrames[format];
+  const scale=inheritViewport||frameOptions?.format?1:requested?.width&&requested?.height
+    ?Math.min(requested.width/viewport.width,requested.height/viewport.height):1;
+  const instance=createInstance({...definition,id},{...input,viewport},composition);
+  if(!inheritViewport)applyFrameLayout(instance.element,format,{
+    captionEnabled:frameOptions?.captionEnabled??false,
+    role:frameOptions?.role??(id==='subtitle'?'caption':'content'),
+    safeInset:frameOptions?.safeInset??.06,
+    captionRatio:frameOptions?.captionRatio??.18
+  });
+  if(!inheritViewport&&scale<1){instance.element.style.transformOrigin='top left';instance.element.style.transform=`scale(${scale})`;}
+  return instance;
 }
